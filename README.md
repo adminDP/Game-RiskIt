@@ -1,5 +1,7 @@
 # Vesmírné riskuj
 
+Hrát: https://vesmirne-riskuj.pages.dev
+
 Rodinná kvízová hra se dvěma sadami otázek (Vesmír, Škola a inkluze) ve stylu televizního Riskuj. Hraje 2 až 6 hráčů u jedné obrazovky, děti dostávají vlastní, lehčí otázky.
 
 ## Spuštění
