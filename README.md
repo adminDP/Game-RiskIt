@@ -1,6 +1,6 @@
 # Vesmírné riskuj
 
-Rodinná kvízová hra o astronomii ve stylu televizního Riskuj. Hraje 2 až 6 hráčů u jedné obrazovky, děti dostávají vlastní, lehčí otázky.
+Rodinná kvízová hra se dvěma sadami otázek (Vesmír, Škola a inkluze) ve stylu televizního Riskuj. Hraje 2 až 6 hráčů u jedné obrazovky, děti dostávají vlastní, lehčí otázky.
 
 ## Spuštění
 
@@ -9,11 +9,12 @@ Otevřete `index.html` v prohlížeči. Nic se neinstaluje, z internetu se nač�
 ## Soubory
 
 - `index.html`: celá hra (vzhled, pravidla, zvuky)
-- `otazky.js`: otázky
+- `otazky.js`: sada Vesmír
+- `otazky-skola.js`: sada Škola a inkluze
 
 ## Úprava otázek
 
-Jeden řádek v `otazky.js` je jedna otázka:
+Jeden řádek v souboru s otázkami je jedna otázka:
 
     otázka | správná odpověď | špatná | špatná | vysvětlení
 
