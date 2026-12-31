@@ -1,4 +1,4 @@
-// English questions. Same order and format as otazky.js and otazky-skola.js.
+// English questions. Same order and format as otazky.js, otazky-skola.js and otazky-svet.js.
 const EN={vesmir:[
 {n:'Planets',a:R(`
 Which planet in the Solar System is the largest?|Jupiter|Saturn|Neptune|More than 1,300 Earths would fit inside its volume.
@@ -248,3 +248,122 @@ What are the big games for athletes with disabilities called?|The Paralympic Gam
 What does a guide dog do?|Helps a blind person get around|Guards the school|Runs races|When it wears a harness, it is working. Don't pat or disturb it then.
 Which grade is the worst in Czech schools?|Five|Three|Ten|In Czechia one is the best. But a grade doesn't say what kind of person you are.
 In which month does the school year begin in Czechia?|September|January|May|It usually starts on 1 September and ends on 30 June.`)}};
+EN.svet=[
+{n:'Countries and cities',a:R(`
+Which city is the capital of Australia?|Canberra|Sydney|Melbourne|It was built as a compromise, because Sydney and Melbourne both wanted the title.
+Which country is the largest in the world by area?|Russia|Canada|China|It covers more than 17 million square kilometres and has eleven time zones.
+Which big city lies on two continents, Europe and Asia?|Istanbul|Cairo|Athens|The two parts of the city are divided by the Bosphorus strait.
+Which African country has three capital cities?|South Africa|Nigeria|Kenya|The government sits in Pretoria, parliament in Cape Town and the appeal court in Bloemfontein.
+What is the capital of Kazakhstan called?|Astana|Almaty|Tashkent|From 2019 to 2022 it was called Nur-Sultan. Tashkent is the capital of Uzbekistan.
+At least two other countries always lie between them and the sea. Which two countries are they?|Liechtenstein and Uzbekistan|Switzerland and Nepal|Andorra and Lesotho|They have no coast, and neither does any of their neighbours.`),k:R(`
+In which country is the Eiffel Tower?|France|Italy|Poland|It stands in Paris and is 330 metres tall.
+Which city is the capital of Italy?|Rome|Venice|Naples|The famous Colosseum stands there. It is almost two thousand years old.
+Which country is the smallest in the world?|Vatican City|Iceland|Belgium|It lies in the middle of Rome, the Pope lives there, and you can walk across it in no time.
+Which country has a red maple leaf on its flag?|Canada|Japan|Brazil|The sap of Canadian maple trees is boiled into sweet maple syrup.
+In which country are the pyramids of Giza?|Egypt|Greece|India|They are the tombs of pharaohs and are about 4,500 years old.
+In which city is the Statue of Liberty?|New York|London|Sydney|It was a gift to the United States from France. Its crown has seven rays.`)},
+{n:'Mountains, rivers and seas',a:R(`
+Which ocean is the largest?|The Pacific|The Atlantic|The Indian|It is bigger than all the land on Earth put together.
+Which mountain is the highest in Africa?|Kilimanjaro|Mount Kenya|Table Mountain|It is 5,895 metres high and stands in Tanzania.
+Which canal joins the Mediterranean and the Red Sea?|The Suez Canal|The Panama Canal|The Corinth Canal|It opened in 1869. Thanks to it, ships from Europe to Asia don't have to sail around Africa.
+Which lake is the deepest in the world?|Baikal|Tanganyika|Titicaca|It is over 1,600 metres deep and lies in Siberia.
+In which country is Angel Falls, the highest waterfall in the world?|Venezuela|Brazil|Zambia|The water falls from a height of 979 metres.
+What is the deepest point of the Mariana Trench called?|Challenger Deep|Galathea Depth|Point Nemo|It lies almost 11 kilometres below the surface. Mount Everest would disappear in it.`),k:R(`
+Which mountain is the highest in the world?|Mount Everest|Mont Blanc|Ben Nevis|It is 8,849 metres high. Ben Nevis, the highest in Britain, is 1,345 metres.
+What does sea water taste like?|Salty|Sweet|Sour|For thousands of years rivers have washed salt out of rocks and soil into the sea.
+What is an island?|Land surrounded by water|A hill covered in trees|A lake in the middle of a town|Some islands are tiny, others are bigger than whole countries.
+What flows out of a volcano when it erupts?|Lava|Oil|Honey|It can be hotter than a thousand degrees. Under the ground it is called magma.
+What is the largest hot desert in the world called?|The Sahara|The Gobi|The Kalahari|It lies in Africa and is almost as big as the whole of Europe.
+Which river flows through the largest rainforest in the world?|The Amazon|The Nile|The Danube|It carries more water than any other river.`)},
+{n:'Animals and plants',a:R(`
+Which animal is the heaviest in the world?|The blue whale|The African elephant|The whale shark|It can weigh more than 150 tonnes. Its heart alone weighs about 180 kilograms.
+Which mammals are the only ones that can truly fly?|Bats|Flying squirrels|Sugar gliders|Flying squirrels and sugar gliders only glide from tree to tree.
+How many hearts does an octopus have?|Three|One|Eight|Two pump blood to the gills and the third to the rest of the body. And the blood is blue.
+Which mammal lays eggs and has a bill like a duck?|The platypus|The otter|The tapir|It lives in Australia. The male has venomous spurs on its back legs.
+Which plant does vanilla come from?|An orchid|A palm|A cactus|Vanilla pods are the fruit of a climbing orchid that comes from Mexico.
+Which kind of tree grows the tallest?|The coast redwood|The mountain ash eucalyptus|The baobab|The tallest known tree, Hyperion, grows in California and is over 115 metres high.`),k:R(`
+Which animal has the longest neck?|The giraffe|The camel|The horse|But its neck has the same number of bones as yours: seven.
+What do giant pandas eat most?|Bamboo|Fish|Bananas|They can munch it for twelve hours a day.
+Where does a mother kangaroo carry her baby?|In a pouch on her belly|On her back|In her mouth|A newborn kangaroo is only about as big as a bean.
+Which animal runs the fastest?|The cheetah|The lion|The hare|Over a short distance it runs at about a hundred kilometres an hour, like a car on the road.
+How many legs does a spider have?|Eight|Six|Ten|Insects have six legs, so a spider is not an insect.
+Can a polar bear meet a penguin in the wild?|No, they live far apart|Yes, at the North Pole|Yes, in Greenland|Polar bears live in the far north, penguins mostly in the south.`)},
+{n:'World history',a:R(`
+In which year did the Berlin Wall fall?|1989|1979|1995|People began to tear it down on 9 November. It had divided the city for 28 years.
+Which people built the mountain city of Machu Picchu?|The Incas|The Aztecs|The Maya|It was built in the 15th century in the Andes of Peru, about 2,400 metres above the sea.
+Who became the first Black president of South Africa in 1994?|Nelson Mandela|Desmond Tutu|Kofi Annan|Before that he spent 27 years in prison for fighting against white minority rule.
+Which Roman town was buried by Vesuvius in the year 79 and is visited by millions today?|Pompeii|Ostia|Carthage|The ash preserved houses, paintings and even loaves of bread. Smaller Herculaneum met a similar fate.
+Whose tomb does the Terracotta Army guard?|The first emperor of China|Genghis Khan|Confucius|Farmers digging a well discovered the thousands of clay soldiers in 1974.
+Which present-day country was the first to give all adult women the vote, in 1893?|New Zealand|Switzerland|The United States|Swiss women could not vote in national elections until 1971.`),k:R(`
+Who wore armour and fought on horseback?|A knight|A pirate|A cook|A full suit of armour weighed about 20 kilograms, as much as a six-year-old child.
+What was a king in ancient Egypt called?|A pharaoh|A president|A sheriff|The most famous today is probably Tutankhamun, who became pharaoh as a child.
+What were the northern seafarers who sailed in longships called?|Vikings|Samurai|Cowboys|They did not really wear horns on their helmets.
+Where did Christopher Columbus arrive in 1492?|America|Australia|The North Pole|He himself thought he had reached Asia.
+In which empire did gladiators fight?|The Roman|The Chinese|The Mongol|They fought in huge arenas such as the Colosseum.
+In which country did the Olympic Games begin in ancient times?|Greece|Italy|England|The first known games were held in Olympia in 776 BC.`)},
+{n:'Inventions and discoveries',a:R(`
+Who invented dynamite and founded a famous set of prizes?|Alfred Nobel|Thomas Edison|Nikola Tesla|The prizes are paid from his fortune and have been awarded since 1901.
+Which medicine did Alexander Fleming discover in 1928?|Penicillin|Aspirin|Insulin|Chance helped him: mould got into a dish of bacteria.
+Who introduced printing with movable type in Europe in the 15th century?|Johannes Gutenberg|Leonardo da Vinci|Martin Luther|He printed his famous Bible in Mainz. In Asia people had been printing earlier.
+Which woman scientist won Nobel Prizes in both physics and chemistry?|Marie Curie|Lise Meitner|Rosalind Franklin|She discovered polonium and radium, and named polonium after her native Poland.
+Who proposed the World Wide Web in 1989?|Tim Berners-Lee|Bill Gates|Steve Jobs|At that time he worked at the CERN research centre near Geneva.
+Against which disease did Edward Jenner first vaccinate in 1796?|Smallpox|Rabies|Polio|It is the only human disease that has been wiped out completely.`),k:R(`
+How did people light their homes before they had electricity?|With candles|With a battery torch|With a television|They also used burning sticks and oil lamps.
+What shows you where north is?|A compass|A thermometer|An alarm clock|It has a magnetic needle inside that turns towards the north.
+What did the Wright brothers build?|An aeroplane|A train|A submarine|Their first flight with an engine, in 1903, lasted only 12 seconds.
+In which country was paper invented?|China|Mexico|Norway|It was about two thousand years ago.
+Which machine shows the bones inside your body?|An X-ray machine|A microscope|A thermometer|X-rays were discovered by Wilhelm Röntgen. His famous first picture shows his wife's hand.
+Which invention is Thomas Edison most famous for?|The light bulb|The wheel|The telescope|Others tried making bulbs too, but his glowed long enough to be useful at home.`)},
+{n:'Food around the world',a:R(`
+Which country do we know sushi from?|Japan|Vietnam|Thailand|The word sushi means rice seasoned with vinegar, not raw fish.
+Which pulse is hummus made from?|Chickpeas|Lentils|Soya beans|Sesame paste called tahini, lemon and garlic are added.
+Which spice is the most expensive by weight?|Saffron|Vanilla|Cardamom|It is the stigmas of a crocus, picked by hand. One kilogram takes more than a hundred thousand flowers.
+Which continent do potatoes come from?|South America|Europe|Asia|People grew them in the Andes. They did not reach Europe until the 16th century.
+What is Korean fermented cabbage called?|Kimchi|Miso|Tempeh|In Korea it is served with almost every meal.
+Which country grows the most coffee in the world?|Brazil|Colombia|Ethiopia|It has been number one for over 150 years. The arabica plant, though, comes from Ethiopia.`),k:R(`
+Which country does pizza come from?|Italy|China|Egypt|Pizza Margherita has the colours of the Italian flag: green, white and red.
+What do bees make?|Honey|Milk|Butter|For one jar of honey, bees have to visit millions of flowers.
+What do people in China and Japan traditionally eat with?|Chopsticks|A fork|A straw|Try picking up a single grain of rice with chopsticks. It can be done!
+What is chocolate made from?|Cocoa beans|Coffee beans|Chestnuts|Cocoa beans grow in a pod as big as a rugby ball.
+What is popcorn made from?|Maize|Rice|Potatoes|There is a little water in each kernel. It turns to steam and the kernel pops.
+Which fruit has tiny pips on the outside?|The strawberry|The melon|The apple|Each pip is really a tiny fruit with a seed inside.`)},
+{n:'Languages and customs',a:R(`
+Which language do people speak in Brazil?|Portuguese|Spanish|French|Brazil used to be a Portuguese colony. Almost all its neighbours speak Spanish.
+Which language has the most native speakers?|Mandarin Chinese|English|Spanish|There are over 900 million. But if we also count those who learned it, English leads.
+What is the month called when Muslims fast from dawn to sunset?|Ramadan|Hanukkah|Diwali|Hanukkah is a Jewish festival and Diwali is mainly a Hindu one.
+Which country is known for the Day of the Dead with its sugar skulls?|Mexico|The Philippines|Portugal|Families decorate graves with flowers and prepare the favourite food of the dead.
+How many official languages does the United Nations have?|Six|Three|Twelve|Arabic, Chinese, English, French, Russian and Spanish.
+Which European language has no known related language?|Basque|Hungarian|Albanian|It is spoken where Spain meets France. Hungarian is related to Finnish.`),k:R(`
+How do you say hello in Spanish?|Hola|Ciao|Ahoj|Ciao is Italian and ahoj is Czech. Now you can say hello in three more languages!
+On which holiday do children in America dress up and collect sweets?|Halloween|Easter|Valentine's Day|It is on 31 October, and carved pumpkins are part of it.
+Where do men wear a checked skirt on special occasions?|Scotland|Japan|Brazil|It is called a kilt, and bagpipes are often played with it.
+How do people in Japan traditionally greet each other?|They bow|They clap|They jump|The deeper the bow, the greater the respect.
+What are the years in the Chinese calendar named after?|Animals|Colours|Flowers|There are twelve of them in turn, such as the tiger, the dragon and the monkey.
+In which country is Christmas in summer?|Australia|Norway|Canada|In the southern half of the Earth December is summer, so some people celebrate on the beach.`)},
+{n:'Books, music and art',a:R(`
+Who painted the Mona Lisa?|Leonardo da Vinci|Michelangelo|Raphael|It hangs in the Louvre in Paris and is smaller than most people expect.
+Who wrote the play Romeo and Juliet?|William Shakespeare|Oscar Wilde|Molière|The story takes place in Verona in Italy.
+Which composer wrote the Ninth Symphony with the Ode to Joy when he could hardly hear?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|The melody of the Ode to Joy is now the anthem of the European Union.
+Which painter created the anti-war picture Guernica?|Pablo Picasso|Salvador Dalí|Francisco Goya|He painted it in 1937 after the Basque town of Guernica was bombed.
+In which city is the Sagrada Família church?|Barcelona|Madrid|Lisbon|Architect Antoni Gaudí made it famous. Building began back in 1882.
+Who wrote the novel One Hundred Years of Solitude?|Gabriel García Márquez|Jorge Luis Borges|Mario Vargas Llosa|The Colombian writer won the Nobel Prize in Literature in 1982.`),k:R(`
+Who is a friend of Winnie-the-Pooh?|Piglet|Shrek|Pinocchio|Tigger, Eeyore and Christopher Robin belong to the gang too.
+How many strings does an ordinary guitar have?|Six|Two|Twenty|A violin has four strings and is played with a bow.
+Which school does Harry Potter go to?|Hogwarts|Narnia|Neverland|The train there leaves from platform nine and three quarters.
+Which colour do you get from blue and yellow?|Green|Purple|Orange|Orange comes from yellow and red, purple from blue and red.
+Who wrote the fairy tale The Little Mermaid?|Hans Christian Andersen|The Brothers Grimm|Astrid Lindgren|He was Danish. A statue of the Little Mermaid sits on a rock in Copenhagen.
+Which painter is famous for his pictures of sunflowers?|Vincent van Gogh|Leonardo da Vinci|Pablo Picasso|He painted several and wanted to decorate a room for a friend with them.`)}
+];
+EN.svetF={a:R(`
+How many member states does the United Nations have?|193|163|223|The last to join was South Sudan in 2011.
+Which river flows through the most capital cities?|The Danube|The Rhine|The Nile|Vienna, Bratislava, Budapest and Belgrade all lie on it.
+In which city were the first modern Olympic Games held in 1896?|Athens|Paris|London|Paris came right after, in 1900.
+Which island is the largest in the world?|Greenland|Madagascar|Borneo|Most of it is covered in ice. Australia is bigger but counts as a continent.
+Which bone in the human body is the longest?|The thigh bone|The shin bone|The upper arm bone|It is about a quarter of a person's height.
+What is the document called that limited the power of the English king in 1215?|Magna Carta|The Golden Bull|The Bill of Rights|King John accepted it under pressure from his barons.`),k:R(`
+How many days does a leap year have?|366|365|364|The extra day is 29 February, and it usually comes once every four years.
+Which continent is the coldest?|Antarctica|Europe|Asia|Almost minus 90 degrees Celsius has been measured there.
+How many rings are on the Olympic flag?|Five|Three|Seven|They stand for five parts of the world joined by sport.
+Which animal is the largest on land?|The African elephant|The rhinoceros|The hippopotamus|A big male weighs about six tonnes, as much as several cars.
+How many players of one team are on the pitch when a football match starts?|Eleven|Seven|Fifteen|That includes the goalkeeper, the only one who may handle the ball in the penalty area.
+Which organ pumps blood around your whole body?|The heart|The stomach|The lungs|It beats about a hundred thousand times in a single day.`)};

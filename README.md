@@ -2,7 +2,7 @@
 
 Hrát: https://vesmirne-riskuj.pages.dev
 
-Rodinná kvízová hra se dvěma sadami otázek (Vesmír, Škola a inkluze) ve stylu televizního Riskuj. Hraje 2 až 6 hráčů u jedné obrazovky, děti dostávají vlastní, lehčí otázky.
+Rodinná kvízová hra se třemi sadami otázek (Vesmír, Škola a inkluze, Svět kolem nás) ve stylu televizního Riskuj. Hraje 2 až 6 hráčů u jedné obrazovky, děti dostávají vlastní, lehčí otázky.
 
 ## Spuštění
 
@@ -13,7 +13,8 @@ Otevřete `index.html` v prohlížeči. Nic se neinstaluje, z internetu se nač�
 - `index.html`: celá hra (vzhled, pravidla, zvuky)
 - `otazky.js`: sada Vesmír
 - `otazky-skola.js`: sada Škola a inkluze
-- `otazky-en.js`, `otazky-de.js`: obě sady anglicky a německy
+- `otazky-svet.js`: sada Svět kolem nás (všeobecné znalosti)
+- `otazky-en.js`, `otazky-de.js`: všechny sady anglicky a německy
 - `preklady.js`: anglické a německé texty hry
 
 ## Úprava otázek
