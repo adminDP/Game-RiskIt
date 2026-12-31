@@ -2,7 +2,7 @@
 
 Hrát: https://vesmirne-riskuj.pages.dev
 
-Rodinná kvízová hra se třemi sadami otázek (Vesmír, Škola a inkluze, Svět kolem nás) ve stylu televizního Riskuj. Hraje 2 až 6 hráčů u jedné obrazovky, děti dostávají vlastní, lehčí otázky.
+Rodinná kvízová hra se čtyřmi sadami otázek (Vesmír, Škola a inkluze, Svět kolem nás, Silvestr 18+) ve stylu televizního Riskuj. Hraje 2 až 6 hráčů u jedné obrazovky, děti dostávají vlastní, lehčí otázky.
 
 ## Spuštění
 
@@ -16,6 +16,7 @@ Otevřete `index.html` v prohlížeči. Nic se neinstaluje, z internetu se nač�
 - `otazky-svet.js`: sada Svět kolem nás (všeobecné znalosti)
 - `otazky-svet-2.js` až `otazky-svet-5.js`: další otázky téže sady, zatím jen česky
 - `otazky-svet-adv.js` až `otazky-svet-adv-4.js`: varianta Advanced téže sady s těžšími otázkami, jen česky
+- `otazky-silvestr.js`: sada Silvestrovské riskuj, jen pro dospělé a jen česky (zvraty a moderátor jsou v `index.html`)
 - `otazky-en.js`, `otazky-de.js`: všechny sady anglicky a německy
 - `preklady.js`: anglické a německé texty hry
 
