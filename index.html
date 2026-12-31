@@ -15,6 +15,16 @@
 .skola #sky{opacity:.22}
 .svet{--bg:#36132c;--tile:#bb3f2c;--tile2:#8d2820;--soft:#f6d5cb;--panel:#4d1d3b;--btn:#7c3559;--line:#b8668a;--field:#2b0d23;--hi:#f0896a;--lo:#5e1518;--used:#461a35;--btn2:#5d2646;--mute:#dcaabd;--soft2:#c9769a;--shade:#4a0f12}
 .svet #sky{opacity:.3}
+.silv{--bg:#150a1e;--tile:#a31a5c;--tile2:#6d0f42;--soft:#f3cfe2;--panel:#2a1238;--btn:#5a2a6e;--line:#a765c0;--field:#1a0a24;--hi:#e96aa4;--lo:#43082a;--used:#2c163a;--btn2:#43205a;--mute:#cfa9dd;--soft2:#b27fc6;--shade:#3a0624}
+@media(min-width:761px){.silv .hero{overflow:clip}.silv .hero svg.art{position:sticky;top:0;height:100vh;display:block}.silv .hero div{position:absolute;top:0}}
+@media(max-width:760px){.silv .art .oh{opacity:.35}}
+.mod{display:flex;align-items:center;gap:12px;text-align:left;max-width:640px;margin:0 auto}
+.mod svg{width:84px;height:84px;flex:none}
+.mod p{position:relative;background:#fff;color:#2a1238;border-radius:16px;padding:10px 16px;font-size:17px;line-height:1.35}
+.mod p::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.lez{background:var(--num);color:#1a1200;font-weight:700;border-radius:12px;padding:6px 14px;text-align:center}
+.petardy{display:block;width:min(100%,520px);height:auto;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){.petardy g g{transform-box:fill-box;transform-origin:center;animation:bum 1.8s ease-out infinite}.petardy g:nth-child(2) g{animation-delay:.5s}.petardy g:nth-child(3) g{animation-delay:1s}@keyframes bum{from{transform:scale(.1);opacity:1}70%{opacity:1}to{transform:scale(1.15);opacity:0}}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -83,7 +93,7 @@ main.board{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-colu
 .who div{flex:1;line-height:1.3}.who b{font-size:22px;display:block;overflow-wrap:anywhere}
 .who .num{font-size:clamp(34px,6vw,56px);color:var(--num)}
 .card{background:linear-gradient(var(--tile),var(--tile2));box-shadow:inset 0 3px 0 var(--hi),inset 0 -6px 0 var(--lo);border-radius:22px;padding:clamp(22px,4.5vw,52px);text-align:center}
-.card h2{font:700 clamp(24px,4vw,42px)/1.2 Rubik,sans-serif}
+.card h2{font:700 clamp(24px,4vw,42px)/1.2 Rubik,sans-serif;overflow-wrap:anywhere}
 .fly{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .track{position:relative;height:56px;margin-right:44px}
 .track::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:3px dotted var(--soft2)}
@@ -155,6 +165,7 @@ dialog button:not(.main){background:#e3e2fb;color:#17134f}dialog .row{margin-top
  .res .big{font-size:40px}
 }
 @media(min-width:941px) and (min-height:761px) and (max-height:900px){.card{padding:24px 36px}.card h2{font-size:34px}.q{gap:14px;padding-bottom:16px}}
+@media(max-width:480px),(max-height:760px){.mod svg{width:56px;height:56px}.mod p{font-size:15px;padding:7px 12px}.petardy{width:min(100%,260px)}}
 @media(max-height:480px){main.board,.cat{gap:4px}main.board{padding-bottom:12px}.score{padding-bottom:4px}.cat{grid-template-rows:minmax(24px,1fr) repeat(6,minmax(26px,1fr))}.cat h2{padding:0 4px;font-size:13px}.t{font-size:17px}.s{padding:0 2px}.s svg{width:30px;height:30px}.s .num{font-size:16px}}
 </style></head><body>
 <svg id="sky" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 700"></svg>
@@ -172,6 +183,7 @@ dialog button:not(.main){background:#e3e2fb;color:#17134f}dialog .row{margin-top
 <script src="otazky-svet-adv-2.js"></script>
 <script src="otazky-svet-adv-3.js"></script>
 <script src="otazky-svet-adv-4.js"></script>
+<script src="otazky-silvestr.js"></script>
 <script src="otazky-en.js"></script>
 <script src="otazky-de.js"></script>
 <script src="preklady.js"></script>
@@ -180,7 +192,7 @@ dialog button:not(.main){background:#e3e2fb;color:#17134f}dialog .row{margin-top
 const $=s=>document.querySelector(s),app=$('#app'),V=[500,1000,2000,3000,4000,5000];
 const JAZYKY={cs:'Čeština',de:'Deutsch',en:'English'},HLAS={cs:'cs-CZ',de:'de-DE',en:'en-GB'};
 const SADY={
- cs:[{t:'Vesmír',h:'Vesmírné riskuj',o:OTAZKY,f:FINALE},{t:'Škola a inkluze',h:'Školní riskuj',o:SKOLA,f:FINALE_SKOLA},{t:'Svět kolem nás',h:'Světové riskuj',o:SVET,f:FINALE_SVET,x:{h:'Světové riskuj Advanced',o:ADV,f:FINALE_ADV}}],
+ cs:[{t:'Vesmír',h:'Vesmírné riskuj',o:OTAZKY,f:FINALE},{t:'Škola a inkluze',h:'Školní riskuj',o:SKOLA,f:FINALE_SKOLA},{t:'Svět kolem nás',h:'Světové riskuj',o:SVET,f:FINALE_SVET,x:{h:'Světové riskuj Advanced',o:ADV,f:FINALE_ADV}},{t:'Silvestr 18+',h:'Silvestrovské riskuj',o:SILVESTR,f:FINALE_SILVESTR,si:true}],
  en:[{t:'Space',h:'Risk it: Space',o:EN.vesmir,f:EN.vesmirF},{t:'School and inclusion',h:'Risk it: School',o:EN.skola,f:EN.skolaF},{t:'The world around us',h:'Risk it: World',o:EN.svet,f:EN.svetF}],
  de:[{t:'Weltall',h:'Riskier’s: Weltall',o:DE.vesmir,f:DE.vesmirF},{t:'Schule und Inklusion',h:'Riskier’s: Schule',o:DE.skola,f:DE.skolaF},{t:'Die Welt um uns',h:'Riskier’s: Welt',o:DE.svet,f:DE.svetF}]};
 const lang=()=>S?.lang||'cs',sady=()=>SADY[lang()],sada=()=>{const s=sady()[S.g||0];return S.adv&&s.x||s},T=()=>sada().o;
@@ -214,11 +226,18 @@ const artS=`<svg class="art" viewBox="0 0 600 760" preserveAspectRatio="xMidYMax
 const art=`<svg class="art" viewBox="0 0 600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="h1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb27a"/><stop offset="1" stop-color="#d63f3a"/></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b1f9a"/><stop offset="1" stop-color="#5b2bb5"/></linearGradient><clipPath id="hc"><circle cx="250" cy="860" r="360"/></clipPath></defs><path fill="url(#h2)" d="M0 0h600v760H0z"/><g fill="#fff">${Array.from({length:46},(_,i)=>`<circle cx="${i*233%600}" cy="${i*i*37%560}" r="${1+i%3*.8}" opacity="${.4+i%4*.2}"/>`).join('')}</g><g transform="translate(20 -120)"><circle cx="505" cy="330" r="34" fill="#cfd3ff"/><path d="M505 296a34 34 0 0 1 0 68 44 44 0 0 0 0-68z" fill="#8f92d8"/><circle cx="492" cy="322" r="6" fill="#a9add9"/><circle cx="500" cy="345" r="4" fill="#a9add9"/></g><circle cx="250" cy="860" r="392" fill="#ff8a5c" opacity=".18"/><g clip-path="url(#hc)"><g transform="translate(0 60)"><path fill="url(#h1)" d="M-120 430h740v400h-740z"/><path fill="#b8322f" opacity=".5" d="M-60 610q120-50 250-10t240-20q90-20 200 20v44q-130-34-220-6t-220 8q-130-20-250 20z"/><ellipse cx="150" cy="545" rx="58" ry="20" fill="#b8322f"/><ellipse cx="150" cy="551" rx="50" ry="15" fill="#ff9f72"/><ellipse cx="370" cy="520" rx="30" ry="11" fill="#b8322f"/><ellipse cx="370" cy="524" rx="25" ry="8" fill="#ff9f72"/><path fill="#3b0d47" opacity=".35" d="M660 430v400H330q170-140 90-400z"/></g></g><g class="deco"><g transform="translate(330 285)"><path fill="none" stroke="#ffe04a" stroke-width="2.500" opacity=".7" d="M0 92L22 60 14 34 34 12 58 20M22 60L128 62 176 100 118 98 0 92"/><g fill="#fff"><circle cx="0" cy="92" r="7"/><circle cx="22" cy="60" r="5"/><circle cx="14" cy="34" r="4"/><circle cx="34" cy="12" r="4"/><circle cx="58" cy="20" r="4"/><circle cx="128" cy="62" r="5"/><circle cx="118" cy="98" r="4"/><circle cx="176" cy="100" r="7"/></g></g><g transform="translate(60 330) rotate(-12) scale(2.1)">${cometG}</g></g></svg>`;
 
 const artW=`<svg class="art" viewBox="0 0 600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a2350"/><stop offset=".6" stop-color="#d9583f"/><stop offset="1" stop-color="#ffb35c"/></linearGradient><linearGradient id="w2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4fc3e8"/><stop offset="1" stop-color="#1c62b8"/></linearGradient><clipPath id="wc"><circle cx="300" cy="900" r="330"/></clipPath></defs><path fill="url(#w1)" d="M0 0h600v760H0z"/><circle cx="455" cy="430" r="58" fill="#ffe04a"/><g fill="#fff" opacity=".35"><path d="M20 470h120a22 22 0 0 0-30-24 32 32 0 0 0-58 4 20 20 0 0 0-32 20zM440 540h130a22 22 0 0 0-32-22 32 32 0 0 0-60 0 22 22 0 0 0-38 22z"/></g><g><path fill="#f2c078" d="M75 650l72-112 78 112z"/><path fill="#c98a45" d="M147 538l78 112h-46z"/><path fill="#5a1b3f" d="M296 400h8l5 62 9 60 26 78h-22q-22-40-44 0h-22l26-78 9-60z"/><path fill="#5a1b3f" d="M280 460h40v8h-40zM270 520h60v9h-60z"/><path fill="#fff1de" d="M390 632v-52h16v-14h20v-18h28v18h20v14h16v52z"/><path fill="#d9573f" d="M384 582l22-20h68l22 20zM406 552l18-16h32l18 16z"/><path fill="#7a2350" d="M430 632v-28h20v28z"/></g><circle cx="300" cy="900" r="330" fill="url(#w2)"/><g clip-path="url(#wc)"><path fill="#5fd08a" d="M60 690q60-70 150-88 60 8 30 44t-60 56 10 60H40zM330 590q70-14 150 40t110 130H430q-10-50-60-60t-20-50-20-60z"/><path fill="#1b0f52" opacity=".18" d="M640 560v200H470q60-90-30-190z"/></g><g class="deco"><path d="M30 440q90 40 150-30t140-40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><g transform="translate(300 235) scale(2.500)">${balonG}</g></g></svg>`;
+// Silvestr: kreslený moderátor jako pocta Janu Rosákovi, hlášky jsou vymyšlené
+const rosakG='<path fill="#1b1440" d="M14 100c2-20 16-27 36-27s34 7 36 27z"/><path fill="#fff" d="M41 74h18l-9 26z"/><path fill="#e8315f" d="M50 80l-13-6v13zM50 80l13-6v13z"/><circle cx="50" cy="80" r="3.500" fill="#a50f3c"/><path fill="#f3c19d" d="M42 62h16v13q-8 6-16 0z"/><ellipse cx="50" cy="46" rx="21" ry="24" fill="#f8cfae"/><path fill="#8d8a94" d="M28 48q-3-22 12-26 16-6 27 4 7 8 5 22-3-10-8-14-14 3-28 0-6 5-8 14z"/><circle cx="29" cy="49" r="4" fill="#f3c19d"/><circle cx="71" cy="49" r="4" fill="#f3c19d"/><path d="M36 42q5-4 10-1M54 41q5-3 10 1" stroke="#6d6a75" stroke-width="2.500" fill="none" stroke-linecap="round"/><circle cx="41.500" cy="48" r="2.600" fill="#1b1440"/><circle cx="58.500" cy="48" r="2.600" fill="#1b1440"/><path d="M50 48l-3 8h5" stroke="#d9a27d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 59q10 10 20 0z" fill="#fff" stroke="#a3464a" stroke-width="2" stroke-linejoin="round"/><path fill="#ffe04a" d="M52 0l15 24-28-2z"/><path stroke="#e8315f" stroke-width="3.500" d="M47 9l11 3M43 16l19 3"/><circle cx="52" cy="1.500" r="3.500" fill="#fff"/><path stroke="#cfd3ff" stroke-width="5" stroke-linecap="round" d="M80 98l-6-20"/><circle cx="73" cy="74" r="6.500" fill="#4b4766"/>';
+const mod=x=>`<div class="mod"><svg viewBox="0 0 100 100" aria-hidden="true">${rosakG}</svg><p>${x}</p></div>`;
+const petardy=`<svg class="petardy" viewBox="0 0 520 150" aria-hidden="true">${[[90,80,'#ffe04a'],[260,65,'#ff5f9e'],[430,85,'#6fe3ff']].map(([x,y,c])=>`<g><g>${Array.from({length:14},(_,i)=>{const a=i*Math.PI/7,k=(r,f)=>(f(a)*r).toFixed(1);return `<path stroke="${c}" stroke-width="4" stroke-linecap="round" d="M${x+ +k(22,Math.cos)} ${y+ +k(22,Math.sin)}L${x+ +k(58,Math.cos)} ${y+ +k(58,Math.sin)}"/>`}).join('')}</g></g>`).join('')}</svg>`;
+const zatka='<svg class="pr" viewBox="0 0 80 60" aria-hidden="true"><path stroke="#ffe04a" stroke-width="4" stroke-linecap="round" d="M4 20h20M0 31h24M6 42h18"/><path fill="#d9a566" d="M32 20h20v22H32z"/><path fill="#c08a4b" d="M52 16q18-2 20 15-2 17-20 15z"/><path stroke="#a8743a" stroke-width="2.500" d="M38 26v4M45 33v5M59 25v6"/></svg>';
+const artSi=`<svg class="art" viewBox="0 0 600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="si1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12071c"/><stop offset=".7" stop-color="#4b1552"/><stop offset="1" stop-color="#a31a5c"/></linearGradient></defs><path fill="url(#si1)" d="M0 0h600v760H0z"/><g class="oh">${[[120,345,70,'#ffe04a'],[480,300,80,'#ff5f9e'],[500,480,46,'#6fe3ff'],[70,500,44,'#8dff9a']].map(([x,y,r,c])=>Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path stroke="${c}" stroke-width="5" stroke-linecap="round" d="M${(x+Math.cos(a)*r*.4).toFixed(1)} ${(y+Math.sin(a)*r*.4).toFixed(1)}L${(x+Math.cos(a)*r).toFixed(1)} ${(y+Math.sin(a)*r).toFixed(1)}"/>`}).join('')).join('')}</g><path fill="#1f0b2c" d="M0 640h50v-50l25-50 25 50v50h60v-30h70v30h40v-70h16l12-44 12 44h16v70h74v-24h60v24h40v-60l20-44 20 44v60h60v120H0z"/><g fill="#ffe04a"><path d="M70 600h10v14H70zM178 625h10v12h-10zM204 625h10v12h-10zM293 590h10v14h-10zM410 630h10v10h-10zM495 604h10v14h-10z"/></g><g transform="translate(170 455) scale(3.050)">${rosakG}</g></svg>`;
 // vzhled sady podle jejího pořadí: třída stránky, obrázek na úvodu, co letí při měření času, věta na úvodu
 const VZHLED=[
  {c:'',art,let:comet,p:'Vyberte otázku, stihněte odpovědět dřív, než doletí kometa, a nasbírejte nejvíc bodů.'},
  {c:'skola',art:artS,let:plane,p:'Vyberte otázku, stihněte odpovědět dřív, než doletí vlaštovka, a nasbírejte nejvíc bodů.'},
- {c:'svet',art:artW,let:balon,p:'Vyberte otázku, stihněte odpovědět dřív, než doletí balon, a nasbírejte nejvíc bodů.'}];
+ {c:'svet',art:artW,let:balon,p:'Vyberte otázku, stihněte odpovědět dřív, než doletí balon, a nasbírejte nejvíc bodů.'},
+ {c:'silv',art:artSi,let:zatka,p:'Speciál jen pro dospělé. Odpovězte dřív, než doletí zátka, a počítejte s tím, že nic není jisté.'}];
 const vzhled=()=>VZHLED[S.g||0];
 
 /* ---------- zvuky ---------- */
@@ -251,6 +270,39 @@ const klic=(c,kid,i)=>[(S.g||0)+(sada().x||!sady()[S.g||0].x?'':'x'),c,kid?'k':'
 function videno(){let m=store.get(VIDENO);if(!m){m={};SADY.cs.forEach((s,g)=>{const h=store.get(played(g))||{};s.o.forEach((_,c)=>{if(h[c])for(const x of'ak')for(let i=0;i<6;i++)m[[g,c,x,i].join('-')]=h[c]})})}return m}
 function losuj(c,kid,rows,ids,n=1){const m=videno(),k=i=>klic(c,kid,i),w=shuf(ids).sort((a,b)=>(m[k(a)]||0)-(m[k(b)]||0)).slice(0,n);w.forEach(i=>m[k(i)]=(m[k(i)]||0)+1);store.set(VIDENO,m);return w.map(i=>rows[i])}
 function losujPole(c,v,kid){const r=T()[c][kid?'k':'a'];return losuj(c,kid,r,r.map((_,i)=>i).filter(i=>i%6==v))[0]}
+/* ---------- silvestrovské zvraty ---------- */
+const los=a=>a[Math.random()*a.length|0];
+// s: nadpis, p: co se stane; dva poslední (kolo, robin) mění body hned při odkrytí políčka
+const ZVRATY={
+ sampan:['Šampaňské!','Otázka je za dvojnásobek. Bublinky stoupají, body taky, a to oběma směry.'],
+ rychle:['Rychlý špunt!','Hraje se o dvojnásobek, ale máte jen 15 sekund.'],
+ pripitek:['Přípitek!','Kdo odpoví správně, dostane své body a všichni ostatní 500 na připití.'],
+ zlodej:['Silvestrovský zloděj!','Kdo odpoví správně, sebere stejný počet bodů nejbohatšímu soupeři.'],
+ lez:['Lež jako věž!','Tentokrát vyhrává ŠPATNÁ odpověď. Kdo ťukne na správnou, prohrál.'],
+ vymena:['Výměna sklenic!','Kdo odpoví správně, může si vyměnit celé skóre s kterýmkoli soupeřem.'],
+ kolo:['Tombola!',''],robin:['Zbojnická daň!','']};
+const TOMBOLA=[[1000,'Vytahujete chlebíček s kaviárem'],[2000,'Vytahujete hlavní cenu, půlku prasete'],[500,'Vytahujete ponožky, ale skoro nové'],[-500,'Vytahujete dluh za loňského Silvestra'],[-1000,'Vytahujete účet za rozbitý lustr']];
+const HLASKY={
+ ok:['Výborně! Tohle ve škole neučili, že?','Správně! Raději se neptám, odkud to víte.','Přesně tak! Publikum doma tleská jednou rukou, v druhé má chlebíček.','Ano! Za tuhle znalost by se nestyděla ani encyklopedie.','Správně! A přitom jste se tvářili tak nevinně.'],
+ bad:['Bohužel. Ale řekli jste to krásně.','To nebylo ono. Zato sebevědomí za plný počet.','Kdo neriskuje, ten střízliví. Příště to vyjde.','Špatně. Doporučuji svést to na sekt.','Škoda. Porota zvažovala body za fantazii, ale žádnou porotu nemáme.'],
+ time:['Čas je pryč. Zátka doletěla a sklenice jsou prázdné.','Čas vypršel. Půlnoc na vás taky čekat nebude.','Konec! Tohle přemýšlení trvalo déle než loňská předsevzetí.'],
+ pas:['Moudré rozhodnutí. Mlčeti zlato.','Pas. Diplomatická kariéra se vám otevírá.'],
+ zvrat:['Pozor, tady jsme něco schovali.','A máme tu malé překvapení.','Říkal jsem, že nic není jisté.'],
+ prem:['Prémie! Teď se pozná, kdo má odvahu a kdo hypotéku.','Prémie! Sázejte s rozumem. Nebo aspoň s úsměvem.'],
+ fin:['Dámy a pánové, finále! Poslední šance zbohatnout ještě letos.'],
+ konec:['Děkuji za hru a šťastný nový rok. Riskujte dál, ale nádobí nechte na zítra.','To byla podívaná! Vítěz dnes nemyje nádobí, to je v pravidlech.']};
+const hod=v=>V[v]*(S.pul?2:1);
+const bohac=w=>S.players.map((p,i)=>i).filter(i=>i!=w).sort((a,b)=>S.players[b].score-S.players[a].score)[0];
+// body navíc pro ostatní při správné odpovědi; sign -1 je vrátí
+const pridej=(ef,sign=1)=>ef?.forEach(([w,d])=>S.players[w].score+=sign*d);
+function odmena(c,w){const ef=c.tw=='pripitek'?S.players.map((_,i)=>[i,500]).filter(([i])=>i!=w):c.tw=='zlodej'?[[w,c.stake],[bohac(w),-c.stake]]:undefined;pridej(ef);return ef}
+function zvrat(c){c.stage='zvrat';c.hl=los(HLASKY.zvrat);c.info=ZVRATY[c.tw][1];const w=c.who;
+ if(c.tw=='sampan'||c.tw=='rychle')c.stake*=2;
+ else if(c.tw=='kolo'){const [d,x]=los(TOMBOLA);S.players[w].score+=d;c.info=`${x}: ${d>0?'+':''}${fmt(d)}. A teď otázka, jako by se nic nestalo.`}
+ else if(c.tw=='robin'){const o=S.players.map((_,i)=>i).sort((a,b)=>S.players[b].score-S.players[a].score),a=o[0],b=o.at(-1);
+  if(S.players[a].score==S.players[b].score){S.players.forEach(p=>p.score+=500);c.info='Bohatým brát, chudým dávat. Jenže všichni máte stejně, takže každý dostává 500.'}
+  else{S.players[a].score-=1000;S.players[b].score+=1000;c.info=`Bohatým brát, chudým dávat: ${nm(a)} posílá 1\u00a0000 bodů a dostává je ${nm(b)}.`}}
+ snd.prem();render()}
 let S,hist=[],askFn;
 const save=()=>store.set('hr-hra',{S,hist});
 const name=i=>S.players[i].n.trim()||PN[lang()][S.players[i].p];
@@ -258,37 +310,43 @@ const nm=i=>esc(name(i));
 const left=()=>S.cats.length*6-Object.keys(S.used).length;
 const lead=()=>Math.max(...S.players.map(p=>p.score));
 
-function start(){S.players.forEach(p=>Object.assign(p,{n:p.n.trim(),score:0,ok:0,bad:0}));
+function start(){S.players.forEach(p=>Object.assign(p,{n:p.n.trim(),score:0,ok:0,bad:0,k0:p.kid,kid:p.kid&&!sada().si}));
  S.used={};S.turn=0;S.cur=null;S.phase='board';hist=[];
  S.prem=shuf(S.cats.flatMap(c=>V.map((_,v)=>v>0?c+'-'+v:0)).filter(Boolean)).slice(0,2);
+ S.pul=false;S.rok=new Date().getFullYear();S.tw={};if(sada().si){const k=shuf(S.cats.flatMap(c=>V.map((_,v)=>c+'-'+v)).filter(x=>!S.prem.includes(x))),z=shuf(Object.keys(ZVRATY));for(let i=0;i<Math.round(S.cats.length*6*.4);i++)S.tw[k[i]]=z[i%z.length]}
  const c=store.get(played(S.g))||{};S.cats.forEach(i=>c[i]=(c[i]||0)+1);store.set(played(S.g),c);
  snd.prem();render()}
 function setQ(row,who,stake,x={}){const [q,a,b,c,e]=row;S.cur={q,a,e,opts:shuf([a,b,c]),no:[],tried:[],who,stake,log:[],...x}}
 function open_(key){hist.push(JSON.stringify(S));hist=hist.slice(-12);
  const [c,v]=key.split('-').map(Number),p=S.players[S.turn],prem=S.prem.includes(key);
- setQ(losujPole(c,v,p.kid),S.turn,V[v],{key,kid:p.kid,prem,cat:T()[c].n});S.phase='q';
- if(prem){snd.prem();if(p.kid&&S.set.safe){S.cur.stake*=2;S.cur.stage='prem'}else S.cur.stage='bet';render()}
+ setQ(losujPole(c,v,p.kid),S.turn,hod(v),{key,kid:p.kid,prem,cat:T()[c].n,tw:S.tw?.[key]});S.phase='q';
+ if(S.cur.tw)return zvrat(S.cur);
+ if(prem){snd.prem();if(sada().si)S.cur.hl=los(HLASKY.prem);if(p.kid&&S.set.safe){S.cur.stake*=2;S.cur.stage='prem'}else S.cur.stage='bet';render()}
  else{snd.pick();ask()}}
 function ask(sec){const p=S.players[S.cur.who];S.cur.total=S.cur.left=sec||(p.kid?S.set.tk:S.set.ta);S.cur.paused=false;S.cur.stage='ask';render()}
-const canOpts=()=>!(S.set.open&&!S.players[S.cur.who].kid);
-const stealers=()=>{const c=S.cur;return c.fin||c.prem||!S.set.steal||c.opts.length-c.no.length<2?[]:S.players.map((_,i)=>i).filter(i=>!c.tried.includes(i)&&(!c.kid||S.players[i].kid))};
+const canOpts=()=>S.cur.tw=='lez'||!(S.set.open&&!S.players[S.cur.who].kid);
+const stealers=()=>{const c=S.cur;return c.fin||c.prem||c.tw=='lez'||!S.set.steal||c.opts.length-c.no.length<2?[]:S.players.map((_,i)=>i).filter(i=>!c.tried.includes(i)&&(!c.kid||S.players[i].kid))};
 function result(kind,shown){const c=S.cur,p=S.players[c.who];let d=0;
  if(kind=='ok'){d=c.stake;p.ok++}else if(kind!='pas'){d=p.kid&&S.set.safe&&!c.fin?0:-c.stake;p.bad++}
- p.score+=d;c.tried.push(c.who);c.log.push({w:c.who,d,kind});if(c.fin)(S.finRes??={})[c.who]=kind=='ok';c.last=kind;snd[kind]();
+ p.score+=d;c.tried.push(c.who);c.log.push({w:c.who,d,kind,ef:kind=='ok'?odmena(c,c.who):undefined});if(sada().si)c.hl=los(HLASKY[kind]);if(c.fin)(S.finRes??={})[c.who]=kind=='ok';c.last=kind;snd[kind]();
  c.stage=kind!='ok'&&!shown&&stealers().length?'steal':'done';
  $('#live').textContent=t({ok:'Správně!',bad:'Špatně!',time:'Čas vypršel!',pas:'Pas'}[kind])+(c.stage=='done'?' '+t('Správná odpověď')+': '+c.a:'');
  render()}
 // oprava omylu: hráč i-tého záznamu měl správně, všechno od něj dál se vrátí
-function uznej(i){const c=S.cur,l=c.log[i];for(const x of c.log.slice(i)){const p=S.players[x.w];p.score-=x.d;if(x.kind=='ok')p.ok--;else if(x.kind!='pas')p.bad--}
- const p=S.players[l.w];p.score+=c.stake;p.ok++;c.log=[...c.log.slice(0,i),{w:l.w,d:c.stake,kind:'ok'}];c.who=l.w;c.last='ok';c.stage='done';if(c.fin)(S.finRes??={})[l.w]=true;snd.ok();render()}
-const opravy=()=>S.cur.log.map((l,i)=>l.kind=='ok'?'':`<button data-a="uznej" data-v="${i}">${t('Omyl, {0} má správně',nm(l.w))}</button>`).join('');
+function uznej(i){const c=S.cur,l=c.log[i];for(const x of c.log.slice(i)){const p=S.players[x.w];p.score-=x.d;pridej(x.ef,-1);if(x.kind=='ok')p.ok--;else if(x.kind!='pas')p.bad--}
+ const p=S.players[l.w];p.score+=c.stake;p.ok++;c.log=[...c.log.slice(0,i),{w:l.w,d:c.stake,kind:'ok',ef:odmena(c,l.w)}];if(sada().si)c.hl=los(HLASKY.ok);c.who=l.w;c.last='ok';c.stage='done';if(c.fin)(S.finRes??={})[l.w]=true;snd.ok();render()}
+const opravy=()=>S.cur.sw?'':S.cur.log.map((l,i)=>l.kind=='ok'?'':`<button data-a="uznej" data-v="${i}">${t('Omyl, {0} má správně',nm(l.w))}</button>`).join('');
 // oprava finále po skončení hry; hry dohrané ve starší verzi nemají finRes, tam jde odpověď jen uznat
 function opravFin(w){const ok=!S.finRes?.[w],p=S.players[w],b=S.bets[w];p.score+=(ok?2:-2)*b;p.ok+=ok?1:-1;p.bad+=ok?-1:1;(S.finRes??={})[w]=ok;A.close();snd.win();render()}
-function choose(i){const c=S.cur;if(c?.stage!='ask'||!canOpts()||c.no.includes(i))return;c.pick=i;if(c.opts[i]==c.a)result('ok');else{c.no.push(i);result('bad')}}
+function choose(i){const c=S.cur;if(c?.stage!='ask'||!canOpts()||c.no.includes(i))return;c.pick=i;if((c.opts[i]==c.a)!=(c.tw=='lez'))result('ok');else{c.no.push(i);result('bad')}}
 function next(){if(S.cur.fin){S.fi++;return finQ()}
- S.used[S.cur.key]=S.cur.log.find(l=>l.kind=='ok')?.w??-1;S.turn=(S.turn+1)%S.players.length;S.cur=null;S.phase='board';render()}
+ S.used[S.cur.key]=S.cur.log.find(l=>l.kind=='ok')?.w??-1;S.turn=(S.turn+1)%S.players.length;S.cur=null;S.phase='board';
+ if(sada().si&&!S.pul&&left()&&left()<=S.cats.length*3){S.pul=true;S.phase='pulnoc';snd.win()}
+ render()}
 function finale(){hist=[];S.cur=null;S.phase='bets';S.bets=S.players.map(p=>Math.min(1000,maxBet(p)));snd.prem();render()}
-const maxBet=p=>Math.max(p.score,1000);
+// na Silvestra se i poslední může vrátit do hry: vsadit smí aspoň polovinu bodů vedoucího
+const minMax=()=>sada().si?Math.max(1000,Math.ceil(lead()/1000)*500):1000;
+const maxBet=p=>Math.max(p.score,minMax());
 function finStart(){S.order=S.players.map((_,i)=>i).sort((a,b)=>S.players[a].score-S.players[b].score);S.fi=0;const f=sada().f,l=(r,kid)=>losuj('f',kid,r,r.map((_,i)=>i),S.players.length),a=l(f.a,false),k=l(f.k,true);S.fq=S.players.map(p=>p.kid?k.pop():a.pop());S.phase='q';finQ()}
 function finQ(){if(S.fi>=S.order.length){S.cur=null;S.phase='end';snd.win();return render()}
  const w=S.order[S.fi];if(!S.fi)S.finRes={};setQ(S.fq[w],w,S.bets[w],{fin:true,kid:S.players[w].kid,cat:t('Finále'),stage:'ready'});S.phase='q';render()}
@@ -298,48 +356,54 @@ const head=(b='',mid='')=>`<header><h1>${sada().h}</h1>${mid}<button class="menu
 const opt=(v,arr)=>arr.map(([x,x_])=>`<option value="${x}"${x==v?' selected':''}>${t(x_)}</option>`).join('');
 const TI=[[30,'30 sekund'],[60,'1 minuta'],[90,'1,5 minuty'],[120,'2 minuty'],[180,'3 minuty'],[300,'5 minut']];
 const VIEW={
+pulnoc(){return head()+`<main class="q">${petardy}<div class="res"><h2 class="big" tabindex="-1" data-f>Odbila půlnoc!</h2><p>Polovina políček je pryč. Všechna zbývající mají od teď <b>dvojnásobnou hodnotu</b>.</p></div>${mod('Deset, devět, osm… ale co, čas je relativní a body taky. Kdo prohrává, má právě teď důvod k přípitku.')}<div class="row"><button class="main" data-a="poPulnoci">Připít a hrát dál</button></div></main>`},
 setup(){const st=S.set,n=S.cats.length;return `<div class="setup"><div class="hero">${vzhled().art}<div><h1>${sada().h}</h1><p>${t(vzhled().p)}</p></div></div>
-<div class="form"><div class="chips" role="group" aria-label="${t('Jazyk')}">${Object.entries(JAZYKY).map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${lang()==k}">${n}</button>`).join("")}</div><section><h2>${t('O čem se hraje')}</h2><div class="chips big2">${sady().map((s,i)=>`<button data-a="sada" data-v="${i}" aria-pressed="${(S.g||0)==i}">${s.t}</button>`).join("")}</div>${sady()[S.g||0].x?`<div class="chips" role="group" aria-label="Obtížnost" style="margin-top:12px">${['Basic','Advanced'].map((n,i)=>`<button data-a="uroven" data-v="${i}" aria-pressed="${!!S.adv==!!i}">${n}</button>`).join('')}</div><p class="note">${S.adv?'Těžší otázky pro dospělé i pro děti.':'Původní, lehčí otázky.'}</p>`:''}</section><section><h2>${t('Kdo hraje')}</h2>${S.players.map((p,i)=>`<div class="pl">${planet(p.p)}<input type="text" id="n${i}" data-n="${i}" maxlength="16" value="${esc(p.n)}" placeholder="${PN[lang()][p.p]}" aria-label="${t('Jméno hráče {0}',i+1)}" autocomplete="off"><select id="k${i}" data-k="${i}" aria-label="${t('Věk hráče {0}',i+1)}"><option value="">${t('Dospělý')}</option><option value="1"${p.kid?' selected':''}>${t('Dítě')}</option></select>${S.players.length>2?`<button class="x" data-a="del" data-v="${i}" aria-label="${t('Odebrat hráče {0}',i+1)}">×</button>`:''}</div>`).join('')}
-${S.players.length<6?`<button data-a="add">${t('Přidat hráče')}</button>`:''}<p class="note">${t('Napište svá jména. Děti dostávají vlastní, lehčí otázky.')}</p></section>
+<div class="form"><div class="chips" role="group" aria-label="${t('Jazyk')}">${Object.entries(JAZYKY).map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${lang()==k}">${n}</button>`).join("")}</div><section><h2>${t('O čem se hraje')}</h2><div class="chips big2">${sady().map((s,i)=>`<button data-a="sada" data-v="${i}" aria-pressed="${(S.g||0)==i}">${s.t}</button>`).join("")}</div>${sady()[S.g||0].x?`<div class="chips" role="group" aria-label="Obtížnost" style="margin-top:12px">${['Basic','Advanced'].map((n,i)=>`<button data-a="uroven" data-v="${i}" aria-pressed="${!!S.adv==!!i}">${n}</button>`).join('')}</div><p class="note">${S.adv?'Těžší otázky pro dospělé i pro děti.':'Původní, lehčí otázky.'}</p>`:''}${sada().si?'<p class="note">Bonusy, zvraty a půlnoc, po které je všechno za dvojnásobek. Moderátor je kreslená pocta Janu Rosákovi z původního Riskuj, jeho hlášky jsou vymyšlené.</p>':''}</section><section><h2>${t('Kdo hraje')}</h2>${S.players.map((p,i)=>`<div class="pl">${planet(p.p)}<input type="text" id="n${i}" data-n="${i}" maxlength="16" value="${esc(p.n)}" placeholder="${PN[lang()][p.p]}" aria-label="${t('Jméno hráče {0}',i+1)}" autocomplete="off">${sada().si?'<span></span>':`<select id="k${i}" data-k="${i}" aria-label="${t('Věk hráče {0}',i+1)}"><option value="">${t('Dospělý')}</option><option value="1"${p.kid?' selected':''}>${t('Dítě')}</option></select>`}${S.players.length>2?`<button class="x" data-a="del" data-v="${i}" aria-label="${t('Odebrat hráče {0}',i+1)}">×</button>`:''}</div>`).join('')}
+${S.players.length<6?`<button data-a="add">${t('Přidat hráče')}</button>`:''}<p class="note">${sada().si?'Napište svá jména. Otázky jsou lechtivé a pro všechny stejné, děti pošlete na ohňostroj.':t('Napište svá jména. Děti dostávají vlastní, lehčí otázky.')}</p></section>
 <section><h2>${t('Témata na nástěnce')}</h2><div class="chips">${T().map((c,i)=>`<button data-a="cat" data-v="${i}" aria-pressed="${S.cats.includes(i)}">${c.n}</button>`).join('')}</div>
 <p class="note">${t('Vybráno {0} z nejvýše 6, na nástěnce bude {1} otázek. Náhodně zvolit:',n,n*6)}</p><div class="chips" style="margin-top:6px">${[3,4,6].map(x=>`<button data-a="rnd" data-v="${x}">${t(x+(x>4?' témat':' témata'))}</button>`).join('')}</div></section>
-<section><h2>${t('Čas a pravidla')}</h2><div class="sets"><label>${t('Čas pro dospělé')}<select id="ta" data-s="ta">${opt(st.ta,TI)}</select></label><label>${t('Čas pro děti')}<select id="tk" data-s="tk">${opt(st.tk,TI)}</select></label>
+<section><h2>${t('Čas a pravidla')}</h2><div class="sets"><label>${t('Čas pro dospělé')}<select id="ta" data-s="ta">${opt(st.ta,TI)}</select></label>${sada().si?'':`<label>${t('Čas pro děti')}<select id="tk" data-s="tk">${opt(st.tk,TI)}</select></label>`}
 <label style="grid-column:1/-1">${t('Jak odpovídají dospělí')}<select id="op" data-s="open">${opt(+st.open,[[0,'Vybírají z možností A, B, C'],[1,'Nahlas bez možností, uzná rodina']])}</select></label>
-<label class="ck"><input type="checkbox" id="safe" data-c="safe"${st.safe?' checked':''}>${t('Dětem se body za chybu neodečítají')}</label>
+${sada().si?'':`<label class="ck"><input type="checkbox" id="safe" data-c="safe"${st.safe?' checked':''}>${t('Dětem se body za chybu neodečítají')}</label>`}
 <label class="ck"><input type="checkbox" id="steal" data-c="steal"${st.steal?' checked':''}>${t('Nezodpovězenou otázku může převzít jiný hráč')}</label></div></section>
 <div class="row" style="justify-content:flex-start"><button class="main" data-a="start"${n<2?' disabled':''}>${t('Začít hru')}</button><button data-a="rules">${t('Pravidla')}</button></div></div></div>`},
 board(){const L=left();return head(`${hist.length?`<button data-a="undo">${t('Vrátit poslední otázku')}</button>`:''}${L?`<button data-a="toFin">${t('Přejít do finále')}</button>`:''}`,`<p class="turn" tabindex="-1" data-f>${L?t('Vybírá {0}',`<b>${nm(S.turn)}</b>`):`<button class="main" data-a="fin">${t('Jdeme do finále')}</button>`}</p>`)+
-`<main class="board">${S.cats.map(c=>`<section class="cat"><h2>${T()[c].n}</h2>${V.map((v,j)=>{const k=c+'-'+j,u=S.used[k];return u===undefined?`<button class="t" data-a="tile" data-v="${k}" aria-label="${t('{0} za {1}',T()[c].n,v)}">${v}</button>`:`<button class="t" disabled aria-label="${t('{0}, odehráno',v)}">${u>=0?planet(S.players[u].p,'ok'):''}</button>`}).join('')}</section>`).join('')}</main>${score()}`},
-bets(){return head()+`<main class="q"><div class="res"><h2 class="big" tabindex="-1" data-f>${t('Finále')}</h2><p>${t('Každý dostane poslední otázku. Kolik na sebe vsadíte? Kdo nemá dost bodů, může vsadit až {0}.',fmt(1000))}</p></div>${S.players.map((p,i)=>`<div class="bet">${planet(p.p,'th')}<span>${t('{0}, má {1}',`<b>${nm(i)}</b>`,fmt(p.score))}</span><input type="range" id="b${i}" data-b="${i}" min="0" max="${maxBet(p)}" step="500" value="${S.bets[i]}" aria-label="${t('Sázka, {0}',nm(i))}"><output class="num" id="o${i}">${fmt(S.bets[i])}</output></div>`).join('')}<div class="row"><button class="main" data-a="finStart">${t('Vsazeno, začínáme')}</button></div></main>`},
+`<main class="board">${S.cats.map(c=>`<section class="cat"><h2>${T()[c].n}</h2>${V.map((_,j)=>{const v=hod(j),k=c+'-'+j,u=S.used[k];return u===undefined?`<button class="t" data-a="tile" data-v="${k}" aria-label="${t('{0} za {1}',T()[c].n,v)}">${v}</button>`:`<button class="t" disabled aria-label="${t('{0}, odehráno',v)}">${u>=0?planet(S.players[u].p,'ok'):''}</button>`}).join('')}</section>`).join('')}</main>${score()}`},
+bets(){return head()+`<main class="q"><div class="res"><h2 class="big" tabindex="-1" data-f>${t('Finále')}</h2><p>${t('Každý dostane poslední otázku. Kolik na sebe vsadíte? Kdo nemá dost bodů, může vsadit až {0}.',fmt(minMax()))}</p></div>${sada().si?mod(HLASKY.fin[0]):''}${S.players.map((p,i)=>`<div class="bet">${planet(p.p,'th')}<span>${t('{0}, má {1}',`<b>${nm(i)}</b>`,fmt(p.score))}</span><input type="range" id="b${i}" data-b="${i}" min="0" max="${maxBet(p)}" step="500" value="${S.bets[i]}" aria-label="${t('Sázka, {0}',nm(i))}"><output class="num" id="o${i}">${fmt(S.bets[i])}</output></div>`).join('')}<div class="row"><button class="main" data-a="finStart">${t('Vsazeno, začínáme')}</button></div></main>`},
 q(){const c=S.cur,p=S.players[c.who],done=c.stage=='done',mood=done||c.stage=='steal'?(c.last=='ok'?'ok':'bad'):'th';
  const who=`<div class="who">${planet(p.p,mood)}<div>${esc(c.cat)}<b>${nm(c.who)}</b></div><span class="num">${fmt(c.stake)}</span></div>`;
- const card=`<div class="card"><h2 tabindex="-1" data-f>${c.q}</h2></div>`;
+ const hl=c.hl?mod(c.hl):'';
+ const card=`${c.tw=='lez'&&c.stage=='ask'?'<p class="lez">Lež jako věž: vyberte ŠPATNOU odpověď!</p>':''}<div class="card"><h2 tabindex="-1" data-f>${c.q}</h2></div>`;
  const opts=`<div class="opts">${c.opts.map((o,i)=>`<button data-a="opt" data-v="${i}"${done||c.stage!='ask'||c.no.includes(i)?' disabled':''} class="${done&&o==c.a?'yes':c.no.includes(i)?'no':done?'dim':''}"><b>${'ABC'[i]}</b><span>${o}</span></button>`).join('')}</div>`;
  let b;
- if(c.stage=='bet'){const m=Math.max(p.score,5000);b=who+`<div class="res"><h2 class="big" tabindex="-1" data-f>${t('Prémie!')}</h2><p>${t('Kolik vsadíte, že odpovíte? Otázka se ukáže až po sázce.')}</p><div class="row">${[...new Set([500,1000,2000,3000,5000,m])].map(x=>`<button class="main" data-a="bet" data-v="${x}">${x==m&&m>5000?t('Všechno, {0}',fmt(x)):fmt(x)}</button>`).join('')}</div></div>`}
+ if(c.stage=='zvrat')b=who+`<div class="res"><h2 class="big" tabindex="-1" data-f>${ZVRATY[c.tw][0]}</h2><p>${c.info}</p></div>${hl}<div class="row"><button class="main" data-a="go">Ukázat otázku</button></div>`;
+ else if(c.stage=='bet'){const m=Math.max(p.score,5000);b=who+`<div class="res"><h2 class="big" tabindex="-1" data-f>${t('Prémie!')}</h2><p>${t('Kolik vsadíte, že odpovíte? Otázka se ukáže až po sázce.')}</p><div class="row">${[...new Set([500,1000,2000,3000,5000,m])].map(x=>`<button class="main" data-a="bet" data-v="${x}">${x==m&&m>5000?t('Všechno, {0}',fmt(x)):fmt(x)}</button>`).join('')}</div></div>${hl}`}
  else if(c.stage=='prem')b=who+`<div class="res"><h2 class="big" tabindex="-1" data-f>${t('Prémie!')}</h2><p>${t('Hraješ o dvojnásobek, tedy o {0} bodů. Nic neztratíš.',fmt(c.stake))}</p><button class="main" data-a="go">${t('Ukázat otázku')}</button></div>`;
  else if(c.stage=='ready')b=who+`<div class="res"><h2 class="big" tabindex="-1" data-f>${t('Na řadě je {0}',nm(c.who))}</h2><p>${t('Ve hře je {0} bodů.',fmt(c.stake))}</p><button class="main" data-a="go">${t('Ukázat otázku')}</button></div>`;
  else if(c.stage=='ask')b=who+card+`<div class="fly" id="fly"><div class="track"><i></i>${planet(p.p).replace('<svg','<svg class="goal"')}${vzhled().let}</div><span class="num clock" role="timer"></span></div>`+(canOpts()?opts:'')+`<div class="row">${canOpts()?'':`<button class="main" data-a="have">${t('Mám odpověď, ukázat správnou')}</button>`}<button data-a="pause">${t(c.paused?'Pustit čas':'Zastavit čas')}</button><button class="say" data-a="say">${t('Přečíst nahlas')}</button>${c.fin?'':`<button data-a="pas">${t('Pas')}</button>`}</div>`;
  else if(c.stage=='judge')b=who+card+`<div class="res"><p>${t('Správná odpověď')}</p><p class="ans">${c.a}</p><p>${c.e}</p><div class="row"><button class="main" data-a="yes">${t('Uznat')}</button><button data-a="no">${t('Neuznat')}</button></div></div>`;
  else if(c.stage=='steal'){const l=c.log.at(-1);b=who+card+(c.no.length?opts:'')+`<div class="res"><div class="big ${l.kind=='pas'?'':'bad'}">${t({bad:'Špatně!',time:'Čas vypršel!',pas:'Pas'}[l.kind])}</div><p>${l.d?t('{0} ztrácí {1}.',nm(l.w),fmt(-l.d))+' ':''}${t('Kdo to zkusí za {0}?',fmt(c.stake))}</p><div class="row">${stealers().map(i=>`<button class="pick" data-a="steal" data-v="${i}">${planet(S.players[i].p)}${nm(i)}</button>`).join('')}</div><button data-a="reveal">${t('Nikdo, ukázat odpověď')}</button>${opravy()}</div>`}
- else{const l=c.log.at(-1);b=who+card+`<div class="res"><div class="big ${c.last=='ok'?'good':l.kind=='pas'?'':'bad'}">${t({ok:'Správně!',bad:'Špatně!',time:'Čas vypršel!',pas:'Nikdo neuhodl'}[c.last])}</div><p>${t('Správná odpověď')}</p><p class="ans">${c.a}</p><p>${c.e}</p><p>${c.log.filter(l=>l.d).map(l=>`${nm(l.w)} ${l.d>0?'+':''}${fmt(l.d)}`).join(', ')}</p><button class="main" data-a="next">${t(c.fin?(S.fi+1<S.order.length?'Další hráč':'Kdo vyhrál?'):'Zpět na nástěnku')}</button>${opravy()}</div>`}
+ else{const l=c.log.at(-1);b=who+card+`<div class="res"><div class="big ${c.last=='ok'?'good':l.kind=='pas'?'':'bad'}">${t({ok:'Správně!',bad:'Špatně!',time:'Čas vypršel!',pas:'Nikdo neuhodl'}[c.last])}</div><p>${t('Správná odpověď')}</p><p class="ans">${c.a}</p><p>${c.e}</p><p>${c.log.flatMap(l=>[[l.w,l.d],...(l.ef||[])]).filter(l=>l[1]).map(([w,d])=>`${nm(w)} ${d>0?'+':''}${fmt(d)}`).join(', ')}</p>${hl}${c.tw=='vymena'&&c.last=='ok'?c.sw?`<p><b>${nm(c.sw[0])}</b> a <b>${nm(c.sw[1])}</b> si vyměnili skóre.</p>`:`<div class="row">${S.players.map((x,i)=>i==c.who?'':`<button data-a="prohod" data-v="${i}">Vyměnit skóre: ${nm(i)}, ${fmt(x.score)}</button>`).join('')}</div>`:''}<button class="main" data-a="next">${t(c.fin?(S.fi+1<S.order.length?'Další hráč':'Kdo vyhrál?'):'Zpět na nástěnku')}</button>${opravy()}</div>`}
  return head()+`<main class="q">${b}</main>`},
 end(){const r=S.players.map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score),w=r.filter(p=>p.score==r[0].score);
  const plc=p=>r.findIndex(x=>x.score==p.score)+1,h=[150,100,64],o=r.length>2?[r[1],r[0],r[2]]:[r[0],r[1]];
- return head()+`<main class="q"><div class="res"><h2 class="big" tabindex="-1" data-f>${w.length>1?t('Remíza: {0}',w.map(p=>nm(p.i)).join(t(' a '))):t('Vyhrává {0}!',nm(w[0].i))}</h2></div><div class="podium">${o.map(p=>`<div class="p">${planet(p.p,plc(p)==1?'ok':'n')}<div class="st" style="min-height:${h[plc(p)-1]}px"><b>${plc(p)}. ${nm(p.i)}</b><div class="num">${fmt(p.score)}</div></div></div>`).join('')}</div>
-<div class="res">${r.slice(3).map(p=>`<p>${plc(p)}. ${nm(p.i)}, ${fmt(p.score)}</p>`).join('')}<p>${t('Správné odpovědi: {0}',r.map(p=>`${nm(p.i)} ${p.ok}`).join(', '))}</p><div class="row"><button class="main" data-a="again">${t('Hrát znovu')}</button><button data-a="opravit">${t('Opravit výsledek finále')}</button><button data-a="slava">${t('Zopakovat vyhlášení')}</button></div></div></main>`}};
+ return head()+`<main class="q"><div class="res"><h2 class="big" tabindex="-1" data-f>${w.length>1?t('Remíza: {0}',w.map(p=>nm(p.i)).join(t(' a '))):t('Vyhrává {0}!',nm(w[0].i))}</h2></div>${sada().si?petardy:''}<div class="podium">${o.map(p=>`<div class="p">${planet(p.p,plc(p)==1?'ok':'n')}<div class="st" style="min-height:${h[plc(p)-1]}px"><b>${plc(p)}. ${nm(p.i)}</b><div class="num">${fmt(p.score)}</div></div></div>`).join('')}</div>
+${sada().si?mod(HLASKY.konec[r[0].i%2]):''}<div class="res">${r.slice(3).map(p=>`<p>${plc(p)}. ${nm(p.i)}, ${fmt(p.score)}</p>`).join('')}<p>${t('Správné odpovědi: {0}',r.map(p=>`${nm(p.i)} ${p.ok}`).join(', '))}</p><div class="row"><button class="main" data-a="again">${t('Hrát znovu')}</button><button data-a="opravit">${t('Opravit výsledek finále')}</button><button data-a="slava">${t('Zopakovat vyhlášení')}</button></div></div></main>`}};
 const score=()=>{const m=lead();return `<footer class="score n${S.players.length}">${S.players.map((p,i)=>`<div class="s${i==S.turn&&left()?' on':''}">${planet(p.p,m>0&&p.score==m?'ok':p.score<0?'bad':'n')}<b>${nm(i)}</b><span class="num${p.score<0?' neg':''}">${fmt(p.score)}</span></div>`).join('')}</footer>`};
 let shown;
 function render(){const f=document.activeElement?.id;app.className=S.phase;document.documentElement.lang=lang();document.body.className=vzhled().c;voices();app.innerHTML=VIEW[S.phase]();clock();save();
  const k=S.phase+(S.cur?.stage||'');if(k!=shown){if(shown){scrollTo(0,0);app.querySelector('[data-f]')?.focus({preventScroll:true})}shown=k}else if(f)document.getElementById(f)?.focus()}
 function clock(){const e=$('#fly'),c=S.cur;if(!e||c?.stage!='ask')return;const s=Math.ceil(c.left),q=100*(1-c.left/c.total);e.querySelector('.clock').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');e.querySelector('i').style.width=e.querySelector('.pr').style.left=q+'%';e.classList.toggle('hurry',s<=10)}
 let t0=performance.now();
-setInterval(()=>{const t=performance.now(),d=Math.min(1.2,(t-t0)/1000);t0=t;const c=S?.cur;if(S?.phase!='q'||c?.stage!='ask'||c.paused||document.querySelector('dialog[open]'))return;
+setInterval(()=>{const t=performance.now(),d=Math.min(1.2,(t-t0)/1000);t0=t;const c=S?.cur;
+ // opravdová půlnoc na Silvestra během hry
+ if(S?.rok&&S.phase!='setup'&&sada().si&&new Date().getFullYear()>S.rok&&!document.querySelector('dialog[open]')){S.rok=new Date().getFullYear();save();snd.win();$('#ask').innerHTML=`<h2>Šťastný nový rok ${S.rok}!</h2><p>Je opravdová půlnoc. Hra počká, běžte si připít.</p><div class="row"><button class="main" data-a="close">Zpět do hry</button></div>`;$('#ask').showModal()}
+ if(S?.phase!='q'||c?.stage!='ask'||c.paused||document.querySelector('dialog[open]'))return;
  const a=Math.ceil(c.left);c.left=Math.max(0,c.left-d);const b=Math.ceil(c.left);if(b!=a){if(b<=10&&b>0)snd.tick();save()}clock();if(!c.left)result('time')},200);
 
 /* ---------- ovládání ---------- */
 function confirm_(nadpis,p,fn){askFn=fn;$('#ask').innerHTML=`<h2>${t(nadpis)}</h2><p>${p}</p><div class="row"><button data-a="close">${t('Zpět do hry')}</button><button class="main" data-a="askYes">${t('Ano')}</button></div>`;$('#ask').showModal()}
-const reset=()=>{const o=S;S=fresh();S.players=o.players.map(p=>({n:p.n,kid:p.kid,p:p.p}));S.set=o.set;S.g=o.g||0;S.adv=o.adv;S.lang=o.lang||'cs';S.cats=pickCats(o.cats.length,S.g);hist=[];render()};
+const reset=()=>{const o=S;S=fresh();S.players=o.players.map(p=>({n:p.n,kid:p.k0??p.kid,p:p.p}));S.set=o.set;S.g=o.g||0;S.adv=o.adv;S.lang=o.lang||'cs';S.cats=pickCats(o.cats.length,S.g);hist=[];render()};
 const hlas=()=>window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang()));
 function voices(){document.body.classList.toggle('speak',!!hlas())}
 if(window.speechSynthesis){voices();speechSynthesis.addEventListener?.('voiceschanged',voices)}
@@ -351,9 +415,15 @@ const PRAVIDLA=['Hráč na tahu si vybere na nástěnce kategorii a hodnotu. Ča
  'Pod dvěma políčky je prémie: před otázkou si hráč vsadí. Chráněné dítě místo toho hraje o dvojnásobek bez rizika.',
  'Ve finále si každý vsadí a dostane jednu poslední otázku. Prohraná sázka se tu odečítá všem.',
  'Klávesnice: A, B, C vybírá odpověď, mezerník zastaví čas.'];
+const PRAVIDLA_SI=['Silvestr: pod některými políčky číhají zvraty. '+Object.values(ZVRATY).map(z=>`<b>${z[0].replace('!','')}</b>`).join(', ')+'.',
+ 'Tombola a Zbojnická daň mění body hned, ostatní zvraty platí pro následující otázku.',
+ 'Po odehrání poloviny políček odbije půlnoc a zbytek je za dvojnásobek.',
+ 'Ve finále může každý vsadit aspoň polovinu bodů vedoucího hráče, takže prohrané není nic.'];
 const A={
  uroven(v){S.adv=v=='1';render()},
- lang(v){S.lang=v;render()},
+ lang(v){S.lang=v;if(!sady()[S.g||0]){S.g=0;S.cats=pickCats(Math.max(2,S.cats.length),0)}render()},
+ poPulnoci(){S.phase='board';snd.pick();render()},
+ prohod(v){const c=S.cur,a=S.players[c.who],b=S.players[+v];if(c.sw)return;[a.score,b.score]=[b.score,a.score];c.sw=[c.who,+v];snd.prem();render()},
  menu(){const m=$('.menu'),o=$('header').classList.toggle('open');m.setAttribute('aria-expanded',o)},
  add(){const u=S.players.map(p=>p.p);S.players.push({n:'',kid:false,p:[0,1,2,3,4,5].find(i=>!u.includes(i))});render()},
  del(v){S.players.splice(v,1);render()},
@@ -364,11 +434,11 @@ const A={
  new(){confirm_('Začít novou hru?',t('Rozehraná hra a body se smažou.'),reset)},again:reset,
  uznej:v=>uznej(+v),opravFin:v=>opravFin(+v),slava(){snd.win();render()},
  opravit(){$('#ask').innerHTML=`<h2>${t('Opravit výsledek finále')}</h2>${S.order.map(w=>{const ok=S.finRes?.[w],b=S.bets[w];return `<p style="margin:14px 0 6px"><b>${nm(w)}</b>: ${S.fq[w][0]}<br>${t('Správná odpověď')}: <b>${S.fq[w][1]}</b></p><button data-a="opravFin" data-v="${w}">${t(ok?'Označit jako špatně ({0})':'Uznat jako správně ({0})',(ok?'':'+')+fmt((ok?-2:2)*b))}</button>`}).join('')}<div class="row"><button class="main" data-a="close">${t('Zpět do hry')}</button></div>`;$('#ask').showModal()},
- bet(v){S.cur.stake=+v;snd.pick();ask()},go(){snd.pick();ask()},opt:v=>choose(+v),
+ bet(v){S.cur.stake=+v;snd.pick();ask()},go(){snd.pick();ask(S.cur.tw=='rychle'?15:0)},opt:v=>choose(+v),
  pas(){result('pas')},have(){S.cur.stage='judge';render()},yes(){result('ok',1)},no(){result('bad',1)},
  pause(){S.cur.paused=!S.cur.paused;render()},steal(v){S.cur.who=+v;snd.pick();ask(30)},reveal(){S.cur.stage='done';render()},next,finStart,
  say(){hush();const c=S.cur,u=new SpeechSynthesisUtterance(c.q+' '+(canOpts()?c.opts.map((o,i)=>'ABC'[i]+': '+o).join('. '):''));u.voice=hlas();u.lang=HLAS[lang()];u.rate=.95;speechSynthesis.speak(u)},
- mute(){mute=!mute;store.set('vr-mute',mute);render()},rules(){$('#rules').innerHTML=`<h2>${t('Jak se hraje')}</h2><ul>${PRAVIDLA.map(x=>`<li>${t(x)}</li>`).join('')}</ul><div class="row"><button class="main" data-a="close">${t('Rozumím')}</button></div>`;$('#rules').showModal()},
+ mute(){mute=!mute;store.set('vr-mute',mute);render()},rules(){$('#rules').innerHTML=`<h2>${t('Jak se hraje')}</h2><ul>${PRAVIDLA.map(x=>`<li>${t(x)}</li>`).join('')}${sada().si?PRAVIDLA_SI.map(x=>`<li>${x}</li>`).join(''):''}</ul><div class="row"><button class="main" data-a="close">${t('Rozumím')}</button></div>`;$('#rules').showModal()},
  close(){document.querySelectorAll('dialog[open]').forEach(d=>d.close())},askYes(){A.close();askFn()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b?.dataset.a!='menu')$('header.open .menu')?.click();if(!b||b.disabled)return;if(b.dataset.a!='say')hush();A[b.dataset.a](b.dataset.v)});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.n)S.players[d.n].n=e.target.value;else if(d.k)S.players[d.k].kid=!!e.target.value;else if(d.s)S.set[d.s]=+e.target.value;else if(d.c)S.set[d.c]=e.target.checked;else if(d.b){S.bets[d.b]=+e.target.value;$('#o'+d.b).textContent=fmt(S.bets[d.b])}else return;save()});
