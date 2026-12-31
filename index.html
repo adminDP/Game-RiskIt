@@ -163,6 +163,7 @@ dialog button:not(.main){background:#e3e2fb;color:#17134f}dialog .row{margin-top
 <script src="otazky.js"></script>
 <script src="otazky-skola.js"></script>
 <script src="otazky-svet.js"></script>
+<script src="otazky-svet-2.js"></script>
 <script src="otazky-en.js"></script>
 <script src="otazky-de.js"></script>
 <script src="preklady.js"></script>
@@ -233,6 +234,12 @@ const RESET=2;
 const fresh=()=>({v:RESET,phase:'setup',players:[{n:'',kid:false,p:0},{n:'',kid:false,p:1},{n:'',kid:true,p:2},{n:'',kid:true,p:3}],g:0,lang:'cs',cats:pickCats(4,0),set:{ta:60,tk:120,open:false,safe:true,steal:true},used:{},turn:0,cur:null});
 const played=g=>'hr-played'+(g||'');
 function pickCats(n,g){const c=store.get(played(g))||{};return shuf(SADY.cs[g||0].o.map((_,i)=>i)).sort((a,b)=>(c[a]||0)-(c[b]||0)).slice(0,n)}
+// losování: každé políčko má balík otázek (řádky stejné hodnoty), vybírá se náhodně z těch, které tu padly nejméněkrát
+const VIDENO='hr-videno';
+const klic=(c,kid,i)=>[S.g||0,c,kid?'k':'a',i].join('-');
+function videno(){let m=store.get(VIDENO);if(!m){m={};SADY.cs.forEach((s,g)=>{const h=store.get(played(g))||{};s.o.forEach((_,c)=>{if(h[c])for(const x of'ak')for(let i=0;i<6;i++)m[[g,c,x,i].join('-')]=h[c]})})}return m}
+function losuj(c,kid,rows,ids,n=1){const m=videno(),k=i=>klic(c,kid,i),w=shuf(ids).sort((a,b)=>(m[k(a)]||0)-(m[k(b)]||0)).slice(0,n);w.forEach(i=>m[k(i)]=(m[k(i)]||0)+1);store.set(VIDENO,m);return w.map(i=>rows[i])}
+function losujPole(c,v,kid){const r=T()[c][kid?'k':'a'];return losuj(c,kid,r,r.map((_,i)=>i).filter(i=>i%6==v))[0]}
 let S,hist=[],askFn;
 const save=()=>store.set('hr-hra',{S,hist});
 const name=i=>S.players[i].n.trim()||PN[lang()][S.players[i].p];
@@ -248,7 +255,7 @@ function start(){S.players.forEach(p=>Object.assign(p,{n:p.n.trim(),score:0,ok:0
 function setQ(row,who,stake,x={}){const [q,a,b,c,e]=row;S.cur={q,a,e,opts:shuf([a,b,c]),no:[],tried:[],who,stake,log:[],...x}}
 function open_(key){hist.push(JSON.stringify(S));hist=hist.slice(-12);
  const [c,v]=key.split('-').map(Number),p=S.players[S.turn],prem=S.prem.includes(key);
- setQ(T()[c][p.kid?'k':'a'][v],S.turn,V[v],{key,kid:p.kid,prem,cat:T()[c].n});S.phase='q';
+ setQ(losujPole(c,v,p.kid),S.turn,V[v],{key,kid:p.kid,prem,cat:T()[c].n});S.phase='q';
  if(prem){snd.prem();if(p.kid&&S.set.safe){S.cur.stake*=2;S.cur.stage='prem'}else S.cur.stage='bet';render()}
  else{snd.pick();ask()}}
 function ask(sec){const p=S.players[S.cur.who];S.cur.total=S.cur.left=sec||(p.kid?S.set.tk:S.set.ta);S.cur.paused=false;S.cur.stage='ask';render()}
@@ -265,7 +272,7 @@ function next(){if(S.cur.fin){S.fi++;return finQ()}
  S.used[S.cur.key]=S.cur.log.find(l=>l.kind=='ok')?.w??-1;S.turn=(S.turn+1)%S.players.length;S.cur=null;S.phase='board';render()}
 function finale(){hist=[];S.cur=null;S.phase='bets';S.bets=S.players.map(p=>Math.min(1000,maxBet(p)));snd.prem();render()}
 const maxBet=p=>Math.max(p.score,1000);
-function finStart(){S.order=S.players.map((_,i)=>i).sort((a,b)=>S.players[a].score-S.players[b].score);S.fi=0;const a=shuf(sada().f.a),k=shuf(sada().f.k);S.fq=S.players.map(p=>p.kid?k.pop():a.pop());S.phase='q';finQ()}
+function finStart(){S.order=S.players.map((_,i)=>i).sort((a,b)=>S.players[a].score-S.players[b].score);S.fi=0;const f=sada().f,l=(r,kid)=>losuj('f',kid,r,r.map((_,i)=>i),S.players.length),a=l(f.a,false),k=l(f.k,true);S.fq=S.players.map(p=>p.kid?k.pop():a.pop());S.phase='q';finQ()}
 function finQ(){if(S.fi>=S.order.length){S.cur=null;S.phase='end';snd.win();return render()}
  const w=S.order[S.fi];setQ(S.fq[w],w,S.bets[w],{fin:true,kid:S.players[w].kid,cat:t('Finále'),stage:'ready'});S.phase='q';render()}
 
