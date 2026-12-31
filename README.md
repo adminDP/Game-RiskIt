@@ -15,6 +15,7 @@ Otevřete `index.html` v prohlížeči. Nic se neinstaluje, z internetu se nač�
 - `otazky-skola.js`: sada Škola a inkluze
 - `otazky-svet.js`: sada Svět kolem nás (všeobecné znalosti)
 - `otazky-svet-2.js` až `otazky-svet-5.js`: další otázky téže sady, zatím jen česky
+- `otazky-svet-adv.js` až `otazky-svet-adv-4.js`: varianta Advanced téže sady s těžšími otázkami, jen česky
 - `otazky-en.js`, `otazky-de.js`: všechny sady anglicky a německy
 - `preklady.js`: anglické a německé texty hry
 
