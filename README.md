@@ -14,7 +14,7 @@ Otevřete `index.html` v prohlížeči. Nic se neinstaluje, z internetu se nač�
 - `otazky.js`: sada Vesmír
 - `otazky-skola.js`: sada Škola a inkluze
 - `otazky-svet.js`: sada Svět kolem nás (všeobecné znalosti)
-- `otazky-svet-2.js`: další otázky téže sady, zatím jen česky
+- `otazky-svet-2.js` až `otazky-svet-5.js`: další otázky téže sady, zatím jen česky
 - `otazky-en.js`, `otazky-de.js`: všechny sady anglicky a německy
 - `preklady.js`: anglické a německé texty hry
 
