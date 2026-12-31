@@ -230,6 +230,9 @@ const snd={
  prem(){[392,523,659,784,659,784,1047].forEach((f,i)=>tone(f,i*.11,.22,'square',.1))},
  win(){[[523,0],[523,.16],[523,.32],[784,.48],[659,.8],[784,.96],[1047,1.12]].forEach(([f,t],i)=>{tone(f,t,i>5?1.4:.3);tone(f/2,t,.3,'sawtooth',.06)})}};
 const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch{}};
+// displej při hře nezhasíná, aby klepnutí na spořič neoznačilo odpověď
+let lock;const bdi=async()=>{try{if(!document.hidden&&(!lock||lock.released))lock=await navigator.wakeLock?.request('screen')}catch{}};
+addEventListener('click',bdi);document.addEventListener('visibilitychange',bdi);
 for(const e of['pointerdown','keydown','click'])addEventListener(e,wake,true);
 
 /* ---------- stav ---------- */
@@ -267,10 +270,16 @@ const canOpts=()=>!(S.set.open&&!S.players[S.cur.who].kid);
 const stealers=()=>{const c=S.cur;return c.fin||c.prem||!S.set.steal||c.opts.length-c.no.length<2?[]:S.players.map((_,i)=>i).filter(i=>!c.tried.includes(i)&&(!c.kid||S.players[i].kid))};
 function result(kind,shown){const c=S.cur,p=S.players[c.who];let d=0;
  if(kind=='ok'){d=c.stake;p.ok++}else if(kind!='pas'){d=p.kid&&S.set.safe&&!c.fin?0:-c.stake;p.bad++}
- p.score+=d;c.tried.push(c.who);c.log.push({w:c.who,d,kind});c.last=kind;snd[kind]();
+ p.score+=d;c.tried.push(c.who);c.log.push({w:c.who,d,kind});if(c.fin)(S.finRes??={})[c.who]=kind=='ok';c.last=kind;snd[kind]();
  c.stage=kind!='ok'&&!shown&&stealers().length?'steal':'done';
  $('#live').textContent=t({ok:'Správně!',bad:'Špatně!',time:'Čas vypršel!',pas:'Pas'}[kind])+(c.stage=='done'?' '+t('Správná odpověď')+': '+c.a:'');
  render()}
+// oprava omylu: hráč i-tého záznamu měl správně, všechno od něj dál se vrátí
+function uznej(i){const c=S.cur,l=c.log[i];for(const x of c.log.slice(i)){const p=S.players[x.w];p.score-=x.d;if(x.kind=='ok')p.ok--;else if(x.kind!='pas')p.bad--}
+ const p=S.players[l.w];p.score+=c.stake;p.ok++;c.log=[...c.log.slice(0,i),{w:l.w,d:c.stake,kind:'ok'}];c.who=l.w;c.last='ok';c.stage='done';if(c.fin)(S.finRes??={})[l.w]=true;snd.ok();render()}
+const opravy=()=>S.cur.log.map((l,i)=>l.kind=='ok'?'':`<button data-a="uznej" data-v="${i}">${t('Omyl, {0} má správně',nm(l.w))}</button>`).join('');
+// oprava finále po skončení hry; hry dohrané ve starší verzi nemají finRes, tam jde odpověď jen uznat
+function opravFin(w){const ok=!S.finRes?.[w],p=S.players[w],b=S.bets[w];p.score+=(ok?2:-2)*b;p.ok+=ok?1:-1;p.bad+=ok?-1:1;(S.finRes??={})[w]=ok;A.close();snd.win();render()}
 function choose(i){const c=S.cur;if(c?.stage!='ask'||!canOpts()||c.no.includes(i))return;c.pick=i;if(c.opts[i]==c.a)result('ok');else{c.no.push(i);result('bad')}}
 function next(){if(S.cur.fin){S.fi++;return finQ()}
  S.used[S.cur.key]=S.cur.log.find(l=>l.kind=='ok')?.w??-1;S.turn=(S.turn+1)%S.players.length;S.cur=null;S.phase='board';render()}
@@ -278,7 +287,7 @@ function finale(){hist=[];S.cur=null;S.phase='bets';S.bets=S.players.map(p=>Math
 const maxBet=p=>Math.max(p.score,1000);
 function finStart(){S.order=S.players.map((_,i)=>i).sort((a,b)=>S.players[a].score-S.players[b].score);S.fi=0;const f=sada().f,l=(r,kid)=>losuj('f',kid,r,r.map((_,i)=>i),S.players.length),a=l(f.a,false),k=l(f.k,true);S.fq=S.players.map(p=>p.kid?k.pop():a.pop());S.phase='q';finQ()}
 function finQ(){if(S.fi>=S.order.length){S.cur=null;S.phase='end';snd.win();return render()}
- const w=S.order[S.fi];setQ(S.fq[w],w,S.bets[w],{fin:true,kid:S.players[w].kid,cat:t('Finále'),stage:'ready'});S.phase='q';render()}
+ const w=S.order[S.fi];if(!S.fi)S.finRes={};setQ(S.fq[w],w,S.bets[w],{fin:true,kid:S.players[w].kid,cat:t('Finále'),stage:'ready'});S.phase='q';render()}
 
 /* ---------- vykreslení ---------- */
 const head=(b='',mid='')=>`<header><h1>${sada().h}</h1>${mid}<button class="menu" data-a="menu" aria-expanded="false">${t('Menu')}</button><div class="acts">${b}<button data-a="new">${t('Nová hra')}</button><button data-a="mute" aria-pressed="${mute}">${t(mute?'Zapnout zvuk':'Vypnout zvuk')}</button><button data-a="rules">${t('Pravidla')}</button></div></header>`;
@@ -308,13 +317,13 @@ q(){const c=S.cur,p=S.players[c.who],done=c.stage=='done',mood=done||c.stage=='s
  else if(c.stage=='ready')b=who+`<div class="res"><h2 class="big" tabindex="-1" data-f>${t('Na řadě je {0}',nm(c.who))}</h2><p>${t('Ve hře je {0} bodů.',fmt(c.stake))}</p><button class="main" data-a="go">${t('Ukázat otázku')}</button></div>`;
  else if(c.stage=='ask')b=who+card+`<div class="fly" id="fly"><div class="track"><i></i>${planet(p.p).replace('<svg','<svg class="goal"')}${vzhled().let}</div><span class="num clock" role="timer"></span></div>`+(canOpts()?opts:'')+`<div class="row">${canOpts()?'':`<button class="main" data-a="have">${t('Mám odpověď, ukázat správnou')}</button>`}<button data-a="pause">${t(c.paused?'Pustit čas':'Zastavit čas')}</button><button class="say" data-a="say">${t('Přečíst nahlas')}</button>${c.fin?'':`<button data-a="pas">${t('Pas')}</button>`}</div>`;
  else if(c.stage=='judge')b=who+card+`<div class="res"><p>${t('Správná odpověď')}</p><p class="ans">${c.a}</p><p>${c.e}</p><div class="row"><button class="main" data-a="yes">${t('Uznat')}</button><button data-a="no">${t('Neuznat')}</button></div></div>`;
- else if(c.stage=='steal'){const l=c.log.at(-1);b=who+card+(c.no.length?opts:'')+`<div class="res"><div class="big ${l.kind=='pas'?'':'bad'}">${t({bad:'Špatně!',time:'Čas vypršel!',pas:'Pas'}[l.kind])}</div><p>${l.d?t('{0} ztrácí {1}.',nm(l.w),fmt(-l.d))+' ':''}${t('Kdo to zkusí za {0}?',fmt(c.stake))}</p><div class="row">${stealers().map(i=>`<button class="pick" data-a="steal" data-v="${i}">${planet(S.players[i].p)}${nm(i)}</button>`).join('')}</div><button data-a="reveal">${t('Nikdo, ukázat odpověď')}</button></div>`}
- else{const l=c.log.at(-1);b=who+card+`<div class="res"><div class="big ${c.last=='ok'?'good':l.kind=='pas'?'':'bad'}">${t({ok:'Správně!',bad:'Špatně!',time:'Čas vypršel!',pas:'Nikdo neuhodl'}[c.last])}</div><p>${t('Správná odpověď')}</p><p class="ans">${c.a}</p><p>${c.e}</p><p>${c.log.filter(l=>l.d).map(l=>`${nm(l.w)} ${l.d>0?'+':''}${fmt(l.d)}`).join(', ')}</p><button class="main" data-a="next">${t(c.fin?(S.fi+1<S.order.length?'Další hráč':'Kdo vyhrál?'):'Zpět na nástěnku')}</button></div>`}
+ else if(c.stage=='steal'){const l=c.log.at(-1);b=who+card+(c.no.length?opts:'')+`<div class="res"><div class="big ${l.kind=='pas'?'':'bad'}">${t({bad:'Špatně!',time:'Čas vypršel!',pas:'Pas'}[l.kind])}</div><p>${l.d?t('{0} ztrácí {1}.',nm(l.w),fmt(-l.d))+' ':''}${t('Kdo to zkusí za {0}?',fmt(c.stake))}</p><div class="row">${stealers().map(i=>`<button class="pick" data-a="steal" data-v="${i}">${planet(S.players[i].p)}${nm(i)}</button>`).join('')}</div><button data-a="reveal">${t('Nikdo, ukázat odpověď')}</button>${opravy()}</div>`}
+ else{const l=c.log.at(-1);b=who+card+`<div class="res"><div class="big ${c.last=='ok'?'good':l.kind=='pas'?'':'bad'}">${t({ok:'Správně!',bad:'Špatně!',time:'Čas vypršel!',pas:'Nikdo neuhodl'}[c.last])}</div><p>${t('Správná odpověď')}</p><p class="ans">${c.a}</p><p>${c.e}</p><p>${c.log.filter(l=>l.d).map(l=>`${nm(l.w)} ${l.d>0?'+':''}${fmt(l.d)}`).join(', ')}</p><button class="main" data-a="next">${t(c.fin?(S.fi+1<S.order.length?'Další hráč':'Kdo vyhrál?'):'Zpět na nástěnku')}</button>${opravy()}</div>`}
  return head()+`<main class="q">${b}</main>`},
 end(){const r=S.players.map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score),w=r.filter(p=>p.score==r[0].score);
  const plc=p=>r.findIndex(x=>x.score==p.score)+1,h=[150,100,64],o=r.length>2?[r[1],r[0],r[2]]:[r[0],r[1]];
  return head()+`<main class="q"><div class="res"><h2 class="big" tabindex="-1" data-f>${w.length>1?t('Remíza: {0}',w.map(p=>nm(p.i)).join(t(' a '))):t('Vyhrává {0}!',nm(w[0].i))}</h2></div><div class="podium">${o.map(p=>`<div class="p">${planet(p.p,plc(p)==1?'ok':'n')}<div class="st" style="min-height:${h[plc(p)-1]}px"><b>${plc(p)}. ${nm(p.i)}</b><div class="num">${fmt(p.score)}</div></div></div>`).join('')}</div>
-<div class="res">${r.slice(3).map(p=>`<p>${plc(p)}. ${nm(p.i)}, ${fmt(p.score)}</p>`).join('')}<p>${t('Správné odpovědi: {0}',r.map(p=>`${nm(p.i)} ${p.ok}`).join(', '))}</p><div class="row"><button class="main" data-a="again">${t('Hrát znovu')}</button></div></div></main>`}};
+<div class="res">${r.slice(3).map(p=>`<p>${plc(p)}. ${nm(p.i)}, ${fmt(p.score)}</p>`).join('')}<p>${t('Správné odpovědi: {0}',r.map(p=>`${nm(p.i)} ${p.ok}`).join(', '))}</p><div class="row"><button class="main" data-a="again">${t('Hrát znovu')}</button><button data-a="opravit">${t('Opravit výsledek finále')}</button><button data-a="slava">${t('Zopakovat vyhlášení')}</button></div></div></main>`}};
 const score=()=>{const m=lead();return `<footer class="score n${S.players.length}">${S.players.map((p,i)=>`<div class="s${i==S.turn&&left()?' on':''}">${planet(p.p,m>0&&p.score==m?'ok':p.score<0?'bad':'n')}<b>${nm(i)}</b><span class="num${p.score<0?' neg':''}">${fmt(p.score)}</span></div>`).join('')}</footer>`};
 let shown;
 function render(){const f=document.activeElement?.id;app.className=S.phase;document.documentElement.lang=lang();document.body.className=vzhled().c;voices();app.innerHTML=VIEW[S.phase]();clock();save();
@@ -348,6 +357,8 @@ const A={
  undo(){const m=hist.pop();if(m){S=JSON.parse(m);render()}},
  toFin(){confirm_('Přejít do finále?',t('Zbývající otázky: {0}. Už se k nim nevrátíte.',left()),finale)},fin:finale,
  new(){confirm_('Začít novou hru?',t('Rozehraná hra a body se smažou.'),reset)},again:reset,
+ uznej:v=>uznej(+v),opravFin:v=>opravFin(+v),slava(){snd.win();render()},
+ opravit(){$('#ask').innerHTML=`<h2>${t('Opravit výsledek finále')}</h2>${S.order.map(w=>{const ok=S.finRes?.[w],b=S.bets[w];return `<p style="margin:14px 0 6px"><b>${nm(w)}</b>: ${S.fq[w][0]}<br>${t('Správná odpověď')}: <b>${S.fq[w][1]}</b></p><button data-a="opravFin" data-v="${w}">${t(ok?'Označit jako špatně ({0})':'Uznat jako správně ({0})',(ok?'':'+')+fmt((ok?-2:2)*b))}</button>`}).join('')}<div class="row"><button class="main" data-a="close">${t('Zpět do hry')}</button></div>`;$('#ask').showModal()},
  bet(v){S.cur.stake=+v;snd.pick();ask()},go(){snd.pick();ask()},opt:v=>choose(+v),
  pas(){result('pas')},have(){S.cur.stage='judge';render()},yes(){result('ok',1)},no(){result('bad',1)},
  pause(){S.cur.paused=!S.cur.paused;render()},steal(v){S.cur.who=+v;snd.pick();ask(30)},reveal(){S.cur.stage='done';render()},next,finStart,
