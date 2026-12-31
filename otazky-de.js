@@ -1,4 +1,4 @@
-// Deutsche Fragen. Gleiche Reihenfolge und gleiches Format wie otazky.js und otazky-skola.js.
+// Deutsche Fragen. Gleiche Reihenfolge und gleiches Format wie otazky.js, otazky-skola.js und otazky-svet.js.
 const DE={vesmir:[
 {n:'Planeten',a:R(`
 Welcher Planet im Sonnensystem ist der größte?|Jupiter|Saturn|Neptun|Vom Volumen her würden mehr als 1.300 Erden hineinpassen.
@@ -248,3 +248,122 @@ Wie heißen die großen Wettkämpfe für Sportler mit Behinderung?|Paralympische
 Was macht ein Blindenführhund?|Er hilft einem blinden Menschen beim Gehen|Er bewacht die Schule|Er läuft Rennen|Wenn er sein Geschirr trägt, arbeitet er. Dann bitte nicht streicheln oder ablenken.
 Welche Note ist an tschechischen Schulen die schlechteste?|Die Fünf|Die Drei|Die Zehn|Eine Note sagt aber nicht, was für ein Mensch du bist. Sie zeigt nur, was du noch üben kannst.
 In welchem Monat beginnt in Tschechien das Schuljahr?|Im September|Im Januar|Im Mai|Es beginnt meist am 1. September und endet am 30. Juni.`)}};
+DE.svet=[
+{n:'Länder und Städte',a:R(`
+Welche Stadt ist die Hauptstadt Australiens?|Canberra|Sydney|Melbourne|Sie entstand als Kompromiss, weil sich Sydney und Melbourne um den Titel stritten.
+Welcher Staat ist flächenmäßig der größte der Welt?|Russland|Kanada|China|Er hat über 17 Millionen Quadratkilometer und elf Zeitzonen.
+Welche Großstadt liegt auf zwei Kontinenten, in Europa und in Asien?|Istanbul|Kairo|Athen|Die beiden Teile der Stadt trennt der Bosporus.
+Welcher afrikanische Staat hat drei Hauptstädte?|Südafrika|Nigeria|Kenia|Die Regierung sitzt in Pretoria, das Parlament in Kapstadt und das Berufungsgericht in Bloemfontein.
+Wie heißt die Hauptstadt Kasachstans?|Astana|Almaty|Taschkent|Von 2019 bis 2022 hieß sie Nur-Sultan. Taschkent ist die Hauptstadt Usbekistans.
+Zwischen ihnen und dem Meer liegen immer mindestens zwei andere Staaten. Welche zwei Länder sind es?|Liechtenstein und Usbekistan|Schweiz und Nepal|Andorra und Lesotho|Sie haben keine Küste, und auch keiner ihrer Nachbarn hat eine.`),k:R(`
+In welchem Land steht der Eiffelturm?|In Frankreich|In Italien|In Polen|Er steht in Paris und ist 330 Meter hoch.
+Welche Stadt ist die Hauptstadt Italiens?|Rom|Venedig|Neapel|Dort steht das berühmte Kolosseum. Es ist fast zweitausend Jahre alt.
+Welcher Staat ist der kleinste der Welt?|Die Vatikanstadt|Island|Belgien|Sie liegt mitten in Rom, dort wohnt der Papst, und zu Fuß ist man schnell hindurch.
+Welches Land hat ein rotes Ahornblatt auf der Flagge?|Kanada|Japan|Brasilien|Aus dem Saft kanadischer Ahornbäume wird süßer Ahornsirup gekocht.
+In welchem Land stehen die Pyramiden von Gizeh?|In Ägypten|In Griechenland|In Indien|Sie sind Gräber von Pharaonen und etwa 4.500 Jahre alt.
+In welcher Stadt steht die Freiheitsstatue?|In New York|In London|In Sydney|Frankreich hat sie den Vereinigten Staaten geschenkt. Ihre Krone hat sieben Strahlen.`)},
+{n:'Berge, Flüsse und Meere',a:R(`
+Welcher Ozean ist der größte?|Der Pazifik|Der Atlantik|Der Indische Ozean|Er ist größer als alles Land der Erde zusammen.
+Welcher Berg ist der höchste in Afrika?|Kilimandscharo|Mount Kenya|Tafelberg|Er ist 5.895 Meter hoch und steht in Tansania.
+Welcher Kanal verbindet das Mittelmeer und das Rote Meer?|Der Suezkanal|Der Panamakanal|Der Kanal von Korinth|Er wurde 1869 eröffnet. Schiffe von Europa nach Asien müssen seither nicht mehr um Afrika herum.
+Welcher See ist der tiefste der Welt?|Der Baikalsee|Der Tanganjikasee|Der Titicacasee|Er ist über 1.600 Meter tief und liegt in Sibirien.
+In welchem Staat liegt der höchste Wasserfall der Welt, der Salto Ángel?|In Venezuela|In Brasilien|In Sambia|Das Wasser stürzt dort 979 Meter in die Tiefe.
+Wie heißt die tiefste Stelle des Marianengrabens?|Challengertief|Galatheatief|Point Nemo|Sie liegt fast 11 Kilometer unter der Oberfläche. Der Mount Everest würde darin verschwinden.`),k:R(`
+Welcher Berg ist der höchste der Welt?|Mount Everest|Mont Blanc|Zugspitze|Er ist 8.849 Meter hoch. Die Zugspitze hat 2.962 Meter.
+Wie schmeckt Meerwasser?|Salzig|Süß|Sauer|Seit Jahrtausenden spülen Flüsse Salz aus Felsen und Erde ins Meer.
+Was ist eine Insel?|Land mit Wasser ringsherum|Ein Berg voller Bäume|Ein See mitten in der Stadt|Manche Inseln sind winzig, andere größer als ganze Länder.
+Was fließt bei einem Ausbruch aus dem Vulkan?|Lava|Erdöl|Honig|Sie kann über tausend Grad heiß sein. Unter der Erde heißt sie Magma.
+Wie heißt die größte heiße Wüste der Welt?|Sahara|Gobi|Kalahari|Sie liegt in Afrika und ist fast so groß wie ganz Europa.
+Welcher Fluss fließt durch den größten Regenwald der Welt?|Der Amazonas|Der Nil|Die Donau|Er führt mehr Wasser als jeder andere Fluss.`)},
+{n:'Tiere und Pflanzen',a:R(`
+Welches Tier ist das schwerste der Welt?|Der Blauwal|Der Afrikanische Elefant|Der Walhai|Er kann über 150 Tonnen wiegen. Allein sein Herz wiegt etwa 180 Kilogramm.
+Welche Säugetiere können als einzige wirklich fliegen?|Fledermäuse|Gleithörnchen|Gleitbeutler|Gleithörnchen und Gleitbeutler segeln nur von Baum zu Baum.
+Wie viele Herzen hat ein Krake?|Drei|Eins|Acht|Zwei pumpen Blut zu den Kiemen, das dritte in den übrigen Körper. Und das Blut ist blau.
+Welches Säugetier legt Eier und hat einen Schnabel wie eine Ente?|Das Schnabeltier|Der Otter|Der Tapir|Es lebt in Australien. Die Männchen haben Giftsporne an den Hinterbeinen.
+Aus welcher Pflanze gewinnt man Vanille?|Aus einer Orchidee|Aus einer Palme|Aus einem Kaktus|Vanilleschoten sind die Früchte einer Kletterorchidee, die aus Mexiko stammt.
+Welche Baumart wird am höchsten?|Der Küstenmammutbaum|Der Riesen-Eukalyptus|Der Affenbrotbaum|Der höchste bekannte Baum, Hyperion, wächst in Kalifornien und misst über 115 Meter.`),k:R(`
+Welches Tier hat den längsten Hals?|Die Giraffe|Das Kamel|Das Pferd|Im Hals hat sie aber genauso viele Wirbel wie du: sieben.
+Was fressen Große Pandas am meisten?|Bambus|Fische|Bananen|Sie futtern ihn bis zu zwölf Stunden am Tag.
+Wo trägt die Kängurumutter ihr Junges?|Im Beutel am Bauch|Auf dem Rücken|Im Maul|Ein neugeborenes Känguru ist nur etwa so groß wie eine Bohne.
+Welches Tier rennt am schnellsten?|Der Gepard|Der Löwe|Der Hase|Auf kurzer Strecke läuft er etwa hundert Kilometer pro Stunde, wie ein Auto auf der Landstraße.
+Wie viele Beine hat eine Spinne?|Acht|Sechs|Zehn|Insekten haben sechs Beine, also ist die Spinne kein Insekt.
+Kann ein Eisbär in der Natur einen Pinguin treffen?|Nein, sie leben weit voneinander|Ja, am Nordpol|Ja, in Grönland|Eisbären leben im hohen Norden, Pinguine vor allem im Süden.`)},
+{n:'Weltgeschichte',a:R(`
+In welchem Jahr fiel die Berliner Mauer?|1989|1979|1995|Am 9. November begannen die Menschen, sie einzureißen. Sie hatte die Stadt 28 Jahre geteilt.
+Welches Volk baute die Bergstadt Machu Picchu?|Die Inka|Die Azteken|Die Maya|Sie entstand im 15. Jahrhundert in den Anden von Peru, etwa 2.400 Meter über dem Meer.
+Wer wurde 1994 der erste schwarze Präsident Südafrikas?|Nelson Mandela|Desmond Tutu|Kofi Annan|Für seinen Kampf gegen die Apartheid hatte er zuvor 27 Jahre im Gefängnis gesessen.
+Welche römische Stadt verschüttete der Vesuv im Jahr 79, die heute Millionen besuchen?|Pompeji|Ostia|Karthago|Die Asche bewahrte Häuser, Malereien und sogar Brotlaibe. Ähnlich erging es dem kleineren Herculaneum.
+Wessen Grab bewacht die Terrakotta-Armee?|Das des ersten Kaisers von China|Das von Dschingis Khan|Das von Konfuzius|Bauern entdeckten die Tausenden Tonsoldaten 1974 beim Graben eines Brunnens.
+Welches heutige Land gab 1893 als erstes allen erwachsenen Frauen das Wahlrecht?|Neuseeland|Die Schweiz|Die USA|Schweizerinnen durften landesweit erst ab 1971 wählen.`),k:R(`
+Wer trug eine Rüstung und kämpfte zu Pferd?|Ein Ritter|Ein Pirat|Ein Koch|Eine ganze Rüstung wog etwa 20 Kilogramm, so viel wie ein sechsjähriges Kind.
+Wie hieß der König im alten Ägypten?|Pharao|Präsident|Sheriff|Am bekanntesten ist heute wohl Tutanchamun, der schon als Kind Pharao wurde.
+Wie hießen die Seefahrer aus dem Norden mit den langen Schiffen?|Wikinger|Samurai|Cowboys|Hörner trugen sie in Wirklichkeit nicht auf den Helmen.
+Wohin kam Christoph Kolumbus im Jahr 1492?|Nach Amerika|Nach Australien|Zum Nordpol|Er selbst dachte, er sei in Asien angekommen.
+In welchem Reich kämpften Gladiatoren?|Im Römischen|Im Chinesischen|Im Mongolischen|Sie kämpften in riesigen Arenen, zum Beispiel im Kolosseum.
+In welchem Land begannen im Altertum die Olympischen Spiele?|In Griechenland|In Italien|In England|Die ersten bekannten Spiele fanden 776 vor Christus in Olympia statt.`)},
+{n:'Erfindungen und Entdeckungen',a:R(`
+Wer erfand das Dynamit und stiftete berühmte Preise?|Alfred Nobel|Thomas Edison|Nikola Tesla|Die Preise werden aus seinem Vermögen bezahlt und seit 1901 verliehen.
+Welches Medikament entdeckte Alexander Fleming 1928?|Penicillin|Aspirin|Insulin|Der Zufall half: In eine Schale mit Bakterien war Schimmel geraten.
+Wer führte im 15. Jahrhundert in Europa den Druck mit beweglichen Lettern ein?|Johannes Gutenberg|Leonardo da Vinci|Martin Luther|In Mainz druckte er seine berühmte Bibel. In Asien wurde schon früher gedruckt.
+Welche Forscherin bekam den Nobelpreis für Physik und den für Chemie?|Marie Curie|Lise Meitner|Rosalind Franklin|Sie entdeckte Polonium und Radium. Polonium benannte sie nach ihrer Heimat Polen.
+Wer schlug 1989 das World Wide Web vor?|Tim Berners-Lee|Bill Gates|Steve Jobs|Er arbeitete damals am Forschungszentrum CERN bei Genf.
+Gegen welche Krankheit impfte Edward Jenner 1796 zum ersten Mal?|Gegen die Pocken|Gegen Tollwut|Gegen Kinderlähmung|Es ist die einzige menschliche Krankheit, die vollständig ausgerottet wurde.`),k:R(`
+Womit machten die Menschen zu Hause Licht, bevor es Strom gab?|Mit Kerzen|Mit der Taschenlampe|Mit dem Fernseher|Auch Kienspäne und Petroleumlampen gaben Licht.
+Was zeigt dir, wo Norden ist?|Ein Kompass|Ein Thermometer|Ein Wecker|Er hat eine magnetische Nadel, die sich nach Norden dreht.
+Was bauten die Brüder Wright?|Ein Flugzeug|Einen Zug|Ein U-Boot|Ihr erster Flug mit Motor im Jahr 1903 dauerte nur 12 Sekunden.
+In welchem Land wurde das Papier erfunden?|In China|In Mexiko|In Norwegen|Das war vor etwa zweitausend Jahren.
+Welches Gerät zeigt die Knochen im Körper?|Das Röntgengerät|Das Mikroskop|Das Thermometer|Es heißt nach Wilhelm Röntgen. Sein berühmtes erstes Bild zeigt die Hand seiner Frau.
+Welche Erfindung machte Thomas Edison besonders berühmt?|Die Glühbirne|Das Rad|Das Fernrohr|Auch andere versuchten es, aber seine leuchtete lange genug für zu Hause.`)},
+{n:'Essen aus aller Welt',a:R(`
+Aus welchem Land kennen wir Sushi?|Aus Japan|Aus Vietnam|Aus Thailand|Das Wort Sushi meint mit Essig gewürzten Reis, nicht rohen Fisch.
+Welche Hülsenfrucht ist die Grundlage von Hummus?|Kichererbsen|Linsen|Sojabohnen|Dazu kommen die Sesampaste Tahini, Zitrone und Knoblauch.
+Welches Gewürz ist nach Gewicht das teuerste?|Safran|Vanille|Kardamom|Es sind die Narben eines Krokus, von Hand gepflückt. Ein Kilogramm braucht über hunderttausend Blüten.
+Von welchem Kontinent stammen Kartoffeln?|Aus Südamerika|Aus Europa|Aus Asien|Menschen in den Anden bauten sie an. Nach Europa kamen sie erst im 16. Jahrhundert.
+Wie heißt der koreanische vergorene Kohl?|Kimchi|Miso|Tempeh|In Korea gibt es ihn zu fast jeder Mahlzeit.
+Welches Land baut weltweit am meisten Kaffee an?|Brasilien|Kolumbien|Äthiopien|Es liegt seit über 150 Jahren vorn. Die Arabica-Pflanze stammt aber aus Äthiopien.`),k:R(`
+Aus welchem Land kommt die Pizza?|Aus Italien|Aus China|Aus Ägypten|Pizza Margherita hat die Farben der italienischen Flagge: Grün, Weiß und Rot.
+Was machen Bienen?|Honig|Milch|Butter|Für ein Glas Honig müssen Bienen Millionen Blüten besuchen.
+Womit isst man in China und Japan traditionell?|Mit Stäbchen|Mit der Gabel|Mit dem Strohhalm|Versuch mal, mit Stäbchen ein einziges Reiskorn zu heben. Das geht!
+Woraus macht man Schokolade?|Aus Kakaobohnen|Aus Kaffeebohnen|Aus Kastanien|Kakaobohnen wachsen in einer Frucht, die so groß ist wie ein Rugbyball.
+Woraus ist Popcorn?|Aus Mais|Aus Reis|Aus Kartoffeln|Im Korn ist etwas Wasser. Es wird zu Dampf und das Korn platzt auf.
+Welche Frucht hat außen winzige Körnchen?|Die Erdbeere|Die Melone|Der Apfel|Jedes Körnchen ist eigentlich eine winzige Frucht mit einem Samen darin.`)},
+{n:'Sprachen und Bräuche',a:R(`
+Welche Sprache spricht man in Brasilien?|Portugiesisch|Spanisch|Französisch|Brasilien war früher eine portugiesische Kolonie. Fast überall ringsum spricht man Spanisch.
+Welche Sprache hat die meisten Muttersprachler?|Chinesisch (Mandarin)|Englisch|Spanisch|Es sind über 900 Millionen. Zählt man alle mit, die sie gelernt haben, führt Englisch.
+Wie heißt der Monat, in dem Muslime von der Morgendämmerung bis zum Sonnenuntergang fasten?|Ramadan|Chanukka|Diwali|Chanukka ist ein jüdisches Fest, Diwali vor allem ein hinduistisches.
+Welches Land ist für den Tag der Toten mit Zuckerschädeln bekannt?|Mexiko|Die Philippinen|Portugal|Familien schmücken die Gräber mit Blumen und kochen die Lieblingsspeisen der Verstorbenen.
+Wie viele Amtssprachen haben die Vereinten Nationen?|Sechs|Drei|Zwölf|Arabisch, Chinesisch, Englisch, Französisch, Russisch und Spanisch.
+Welche europäische Sprache hat keine bekannte verwandte Sprache?|Baskisch|Ungarisch|Albanisch|Man spricht sie im Grenzgebiet von Spanien und Frankreich. Ungarisch ist mit Finnisch verwandt.`),k:R(`
+Wie sagt man auf Englisch Hallo?|Hello|Hola|Ciao|Hola ist Spanisch und Ciao Italienisch. Jetzt kannst du in drei Sprachen grüßen!
+An welchem Fest verkleiden sich Kinder in Amerika und sammeln Süßigkeiten?|An Halloween|An Ostern|Am Valentinstag|Es ist am 31. Oktober, und geschnitzte Kürbisse gehören dazu.
+Wo tragen Männer bei Festen einen karierten Rock?|In Schottland|In Japan|In Brasilien|Er heißt Kilt, und oft spielt dazu ein Dudelsack.
+Wie begrüßt man sich in Japan traditionell?|Man verbeugt sich|Man klatscht|Man hüpft|Je tiefer die Verbeugung, desto größer der Respekt.
+Wonach heißen die Jahre im chinesischen Kalender?|Nach Tieren|Nach Farben|Nach Blumen|Zwölf wechseln sich ab, zum Beispiel Tiger, Drache und Affe.
+In welchem Land ist Weihnachten im Sommer?|In Australien|In Norwegen|In Kanada|Auf der Südhälfte der Erde ist im Dezember Sommer, und manche feiern am Strand.`)},
+{n:'Bücher, Musik und Kunst',a:R(`
+Wer malte die Mona Lisa?|Leonardo da Vinci|Michelangelo|Raffael|Sie hängt im Louvre in Paris und ist kleiner, als die meisten erwarten.
+Wer schrieb das Stück Romeo und Julia?|William Shakespeare|Oscar Wilde|Molière|Die Geschichte spielt in Verona in Italien.
+Welcher Komponist schrieb die Neunte Sinfonie mit der Ode an die Freude, obwohl er kaum noch hörte?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|Die Melodie der Ode an die Freude ist heute die Hymne der Europäischen Union.
+Welcher Maler schuf das Antikriegsbild Guernica?|Pablo Picasso|Salvador Dalí|Francisco Goya|Er malte es 1937 nach der Bombardierung der baskischen Stadt Guernica.
+In welcher Stadt steht die Kirche Sagrada Família?|In Barcelona|In Madrid|In Lissabon|Berühmt machte sie der Architekt Antoni Gaudí. Der Bau begann schon 1882.
+Wer schrieb den Roman Hundert Jahre Einsamkeit?|Gabriel García Márquez|Jorge Luis Borges|Mario Vargas Llosa|Der kolumbianische Autor bekam 1982 den Nobelpreis für Literatur.`),k:R(`
+Wer ist ein Freund von Pu dem Bären?|Ferkel|Shrek|Pinocchio|Auch Tigger, I-Aah und Christopher Robin gehören dazu.
+Wie viele Saiten hat eine normale Gitarre?|Sechs|Zwei|Zwanzig|Eine Geige hat vier Saiten und wird mit einem Bogen gespielt.
+Auf welche Schule geht Harry Potter?|Nach Hogwarts|Nach Narnia|Nach Nimmerland|Der Zug dorthin fährt von Gleis neundreiviertel ab.
+Welche Farbe entsteht aus Blau und Gelb?|Grün|Lila|Orange|Orange entsteht aus Gelb und Rot, Lila aus Blau und Rot.
+Wer schrieb das Märchen von der kleinen Meerjungfrau?|Hans Christian Andersen|Die Brüder Grimm|Astrid Lindgren|Er war Däne. In Kopenhagen sitzt die kleine Meerjungfrau als Statue auf einem Stein.
+Welcher Maler ist für seine Sonnenblumenbilder berühmt?|Vincent van Gogh|Leonardo da Vinci|Pablo Picasso|Er malte mehrere und wollte damit ein Zimmer für einen Freund schmücken.`)}
+];
+DE.svetF={a:R(`
+Wie viele Mitgliedstaaten haben die Vereinten Nationen?|193|163|223|Als letzter Staat kam 2011 der Südsudan dazu.
+Welcher Fluss fließt durch die meisten Hauptstädte?|Die Donau|Der Rhein|Der Nil|An ihr liegen Wien, Bratislava, Budapest und Belgrad.
+In welcher Stadt fanden 1896 die ersten Olympischen Spiele der Neuzeit statt?|In Athen|In Paris|In London|Paris war gleich danach an der Reihe, im Jahr 1900.
+Welche Insel ist die größte der Welt?|Grönland|Madagaskar|Borneo|Den größten Teil bedeckt Eis. Australien ist größer, zählt aber als Kontinent.
+Welcher Knochen im menschlichen Körper ist der längste?|Der Oberschenkelknochen|Das Schienbein|Der Oberarmknochen|Er misst etwa ein Viertel der Körpergröße.
+Wie heißt die Urkunde, die 1215 die Macht des englischen Königs begrenzte?|Magna Carta|Goldene Bulle|Bill of Rights|König Johann Ohneland nahm sie unter dem Druck seiner Barone an.`),k:R(`
+Wie viele Tage hat ein Schaltjahr?|366|365|364|Der zusätzliche Tag ist der 29. Februar. Es gibt ihn meistens alle vier Jahre.
+Welcher Kontinent ist der kälteste?|Die Antarktis|Europa|Asien|Dort wurden fast minus 90 Grad gemessen.
+Wie viele Ringe sind auf der olympischen Flagge?|Fünf|Drei|Sieben|Sie stehen für fünf Teile der Welt, die der Sport verbindet.
+Welches Tier ist das größte an Land?|Der Afrikanische Elefant|Das Nashorn|Das Nilpferd|Ein großer Bulle wiegt etwa sechs Tonnen, so viel wie mehrere Autos.
+Wie viele Spieler einer Mannschaft stehen beim Anpfiff eines Fußballspiels auf dem Platz?|Elf|Sieben|Fünfzehn|Der Torwart zählt mit. Nur er darf im eigenen Strafraum die Hände benutzen.
+Welches Organ pumpt das Blut durch den ganzen Körper?|Das Herz|Der Magen|Die Lunge|An einem einzigen Tag schlägt es etwa hunderttausendmal.`)};

@@ -2,6 +2,7 @@
 const PREKLADY={
 'Vyberte otázku, stihněte odpovědět dřív, než doletí kometa, a nasbírejte nejvíc bodů.':['Pick a question, answer before the comet arrives and collect the most points.','Wählt eine Frage, antwortet, bevor der Komet ankommt, und sammelt die meisten Punkte.'],
 'Vyberte otázku, stihněte odpovědět dřív, než doletí vlaštovka, a nasbírejte nejvíc bodů.':['Pick a question, answer before the paper plane arrives and collect the most points.','Wählt eine Frage, antwortet, bevor der Papierflieger ankommt, und sammelt die meisten Punkte.'],
+'Vyberte otázku, stihněte odpovědět dřív, než doletí balon, a nasbírejte nejvíc bodů.':['Pick a question, answer before the balloon arrives and collect the most points.','Wählt eine Frage, antwortet, bevor der Ballon ankommt, und sammelt die meisten Punkte.'],
 'Jazyk':['Language','Sprache'],
 'O čem se hraje':['What the game is about','Worum geht es?'],
 'Kdo hraje':["Who's playing",'Wer spielt mit?'],
@@ -79,7 +80,7 @@ const PREKLADY={
 'Ano':['Yes','Ja'],
 'Rozumím':['Got it','Verstanden'],
 'Jak se hraje':['How to play','So wird gespielt'],
-'Hráč na tahu si vybere na nástěnce kategorii a hodnotu. Čas začne běžet hned. Jakmile kometa nebo vlaštovka doletí k planetě, je konec.':['The player whose turn it is picks a topic and a value. Time starts at once. When the comet or paper plane reaches the planet, time is up.','Wer dran ist, wählt Thema und Wert. Die Zeit läuft sofort. Wenn der Komet oder der Papierflieger den Planeten erreicht, ist Schluss.'],
+'Hráč na tahu si vybere na nástěnce kategorii a hodnotu. Čas začne běžet hned. Jakmile kometa, vlaštovka nebo balon doletí k planetě, je konec.':['The player whose turn it is picks a topic and a value. Time starts at once. When the comet, paper plane or balloon reaches the planet, time is up.','Wer dran ist, wählt Thema und Wert. Die Zeit läuft sofort. Wenn der Komet, der Papierflieger oder der Ballon den Planeten erreicht, ist Schluss.'],
 'Správná odpověď body přičte, špatná nebo žádná včas je odečte. „Pas“ nestojí nic.':['A correct answer adds the points, a wrong or late one takes them away. Passing costs nothing.','Eine richtige Antwort bringt die Punkte, eine falsche oder zu späte kostet sie. Passen kostet nichts.'],
 'Dětem se objeví dětská otázka, dospělým těžší. Když je zapnutá ochrana, dětem se za chybu na nástěnce nic neodečte.':['Children see a question for children, adults a harder one. With protection on, children lose nothing for mistakes on the board.','Kinder sehen eine Kinderfrage, Erwachsene eine schwerere. Ist der Schutz an, verlieren Kinder auf der Tafel bei Fehlern nichts.'],
 'Když hráč neodpoví správně, může otázku převzít někdo jiný a hraje o stejné body. Dětskou otázku přebírají jen děti.':['If a player does not answer correctly, someone else can take over and play for the same points. Only children can take over a child\'s question.','Bleibt die richtige Antwort aus, darf jemand anderes übernehmen und spielt um dieselben Punkte. Kinderfragen übernehmen nur Kinder.'],
