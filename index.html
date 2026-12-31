@@ -168,6 +168,10 @@ dialog button:not(.main){background:#e3e2fb;color:#17134f}dialog .row{margin-top
 <script src="otazky-svet-3.js"></script>
 <script src="otazky-svet-4.js"></script>
 <script src="otazky-svet-5.js"></script>
+<script src="otazky-svet-adv.js"></script>
+<script src="otazky-svet-adv-2.js"></script>
+<script src="otazky-svet-adv-3.js"></script>
+<script src="otazky-svet-adv-4.js"></script>
 <script src="otazky-en.js"></script>
 <script src="otazky-de.js"></script>
 <script src="preklady.js"></script>
@@ -176,10 +180,10 @@ dialog button:not(.main){background:#e3e2fb;color:#17134f}dialog .row{margin-top
 const $=s=>document.querySelector(s),app=$('#app'),V=[500,1000,2000,3000,4000,5000];
 const JAZYKY={cs:'Čeština',de:'Deutsch',en:'English'},HLAS={cs:'cs-CZ',de:'de-DE',en:'en-GB'};
 const SADY={
- cs:[{t:'Vesmír',h:'Vesmírné riskuj',o:OTAZKY,f:FINALE},{t:'Škola a inkluze',h:'Školní riskuj',o:SKOLA,f:FINALE_SKOLA},{t:'Svět kolem nás',h:'Světové riskuj',o:SVET,f:FINALE_SVET}],
+ cs:[{t:'Vesmír',h:'Vesmírné riskuj',o:OTAZKY,f:FINALE},{t:'Škola a inkluze',h:'Školní riskuj',o:SKOLA,f:FINALE_SKOLA},{t:'Svět kolem nás',h:'Světové riskuj',o:SVET,f:FINALE_SVET,x:{h:'Světové riskuj Advanced',o:ADV,f:FINALE_ADV}}],
  en:[{t:'Space',h:'Risk it: Space',o:EN.vesmir,f:EN.vesmirF},{t:'School and inclusion',h:'Risk it: School',o:EN.skola,f:EN.skolaF},{t:'The world around us',h:'Risk it: World',o:EN.svet,f:EN.svetF}],
  de:[{t:'Weltall',h:'Riskier’s: Weltall',o:DE.vesmir,f:DE.vesmirF},{t:'Schule und Inklusion',h:'Riskier’s: Schule',o:DE.skola,f:DE.skolaF},{t:'Die Welt um uns',h:'Riskier’s: Welt',o:DE.svet,f:DE.svetF}]};
-const lang=()=>S?.lang||'cs',sady=()=>SADY[lang()],sada=()=>sady()[S.g||0],T=()=>sada().o;
+const lang=()=>S?.lang||'cs',sady=()=>SADY[lang()],sada=()=>{const s=sady()[S.g||0];return S.adv&&s.x||s},T=()=>sada().o;
 // t('česká věta',…) vrátí větu ve zvoleném jazyce
 const t=(s,...a)=>{const l=lang();let x=s;if(l!='cs'){const p=PREKLADY[s];if(!p)console.error('Chybí překlad: '+s);else x=p[l=='en'?0:1]}return x.replace(/\{(\d)\}/g,(_,i)=>a[i])};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -243,7 +247,7 @@ const played=g=>'hr-played'+(g||'');
 function pickCats(n,g){const c=store.get(played(g))||{};return shuf(SADY.cs[g||0].o.map((_,i)=>i)).sort((a,b)=>(c[a]||0)-(c[b]||0)).slice(0,n)}
 // losování: každé políčko má balík otázek (řádky stejné hodnoty), vybírá se náhodně z těch, které tu padly nejméněkrát
 const VIDENO='hr-videno';
-const klic=(c,kid,i)=>[S.g||0,c,kid?'k':'a',i].join('-');
+const klic=(c,kid,i)=>[(S.g||0)+(sada().x||!sady()[S.g||0].x?'':'x'),c,kid?'k':'a',i].join('-');
 function videno(){let m=store.get(VIDENO);if(!m){m={};SADY.cs.forEach((s,g)=>{const h=store.get(played(g))||{};s.o.forEach((_,c)=>{if(h[c])for(const x of'ak')for(let i=0;i<6;i++)m[[g,c,x,i].join('-')]=h[c]})})}return m}
 function losuj(c,kid,rows,ids,n=1){const m=videno(),k=i=>klic(c,kid,i),w=shuf(ids).sort((a,b)=>(m[k(a)]||0)-(m[k(b)]||0)).slice(0,n);w.forEach(i=>m[k(i)]=(m[k(i)]||0)+1);store.set(VIDENO,m);return w.map(i=>rows[i])}
 function losujPole(c,v,kid){const r=T()[c][kid?'k':'a'];return losuj(c,kid,r,r.map((_,i)=>i).filter(i=>i%6==v))[0]}
@@ -295,7 +299,7 @@ const opt=(v,arr)=>arr.map(([x,x_])=>`<option value="${x}"${x==v?' selected':''}
 const TI=[[30,'30 sekund'],[60,'1 minuta'],[90,'1,5 minuty'],[120,'2 minuty'],[180,'3 minuty'],[300,'5 minut']];
 const VIEW={
 setup(){const st=S.set,n=S.cats.length;return `<div class="setup"><div class="hero">${vzhled().art}<div><h1>${sada().h}</h1><p>${t(vzhled().p)}</p></div></div>
-<div class="form"><div class="chips" role="group" aria-label="${t('Jazyk')}">${Object.entries(JAZYKY).map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${lang()==k}">${n}</button>`).join("")}</div><section><h2>${t('O čem se hraje')}</h2><div class="chips big2">${sady().map((s,i)=>`<button data-a="sada" data-v="${i}" aria-pressed="${(S.g||0)==i}">${s.t}</button>`).join("")}</div></section><section><h2>${t('Kdo hraje')}</h2>${S.players.map((p,i)=>`<div class="pl">${planet(p.p)}<input type="text" id="n${i}" data-n="${i}" maxlength="16" value="${esc(p.n)}" placeholder="${PN[lang()][p.p]}" aria-label="${t('Jméno hráče {0}',i+1)}" autocomplete="off"><select id="k${i}" data-k="${i}" aria-label="${t('Věk hráče {0}',i+1)}"><option value="">${t('Dospělý')}</option><option value="1"${p.kid?' selected':''}>${t('Dítě')}</option></select>${S.players.length>2?`<button class="x" data-a="del" data-v="${i}" aria-label="${t('Odebrat hráče {0}',i+1)}">×</button>`:''}</div>`).join('')}
+<div class="form"><div class="chips" role="group" aria-label="${t('Jazyk')}">${Object.entries(JAZYKY).map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${lang()==k}">${n}</button>`).join("")}</div><section><h2>${t('O čem se hraje')}</h2><div class="chips big2">${sady().map((s,i)=>`<button data-a="sada" data-v="${i}" aria-pressed="${(S.g||0)==i}">${s.t}</button>`).join("")}</div>${sady()[S.g||0].x?`<div class="chips" role="group" aria-label="Obtížnost" style="margin-top:12px">${['Basic','Advanced'].map((n,i)=>`<button data-a="uroven" data-v="${i}" aria-pressed="${!!S.adv==!!i}">${n}</button>`).join('')}</div><p class="note">${S.adv?'Těžší otázky pro dospělé i pro děti.':'Původní, lehčí otázky.'}</p>`:''}</section><section><h2>${t('Kdo hraje')}</h2>${S.players.map((p,i)=>`<div class="pl">${planet(p.p)}<input type="text" id="n${i}" data-n="${i}" maxlength="16" value="${esc(p.n)}" placeholder="${PN[lang()][p.p]}" aria-label="${t('Jméno hráče {0}',i+1)}" autocomplete="off"><select id="k${i}" data-k="${i}" aria-label="${t('Věk hráče {0}',i+1)}"><option value="">${t('Dospělý')}</option><option value="1"${p.kid?' selected':''}>${t('Dítě')}</option></select>${S.players.length>2?`<button class="x" data-a="del" data-v="${i}" aria-label="${t('Odebrat hráče {0}',i+1)}">×</button>`:''}</div>`).join('')}
 ${S.players.length<6?`<button data-a="add">${t('Přidat hráče')}</button>`:''}<p class="note">${t('Napište svá jména. Děti dostávají vlastní, lehčí otázky.')}</p></section>
 <section><h2>${t('Témata na nástěnce')}</h2><div class="chips">${T().map((c,i)=>`<button data-a="cat" data-v="${i}" aria-pressed="${S.cats.includes(i)}">${c.n}</button>`).join('')}</div>
 <p class="note">${t('Vybráno {0} z nejvýše 6, na nástěnce bude {1} otázek. Náhodně zvolit:',n,n*6)}</p><div class="chips" style="margin-top:6px">${[3,4,6].map(x=>`<button data-a="rnd" data-v="${x}">${t(x+(x>4?' témat':' témata'))}</button>`).join('')}</div></section>
@@ -335,7 +339,7 @@ setInterval(()=>{const t=performance.now(),d=Math.min(1.2,(t-t0)/1000);t0=t;cons
 
 /* ---------- ovládání ---------- */
 function confirm_(nadpis,p,fn){askFn=fn;$('#ask').innerHTML=`<h2>${t(nadpis)}</h2><p>${p}</p><div class="row"><button data-a="close">${t('Zpět do hry')}</button><button class="main" data-a="askYes">${t('Ano')}</button></div>`;$('#ask').showModal()}
-const reset=()=>{const o=S;S=fresh();S.players=o.players.map(p=>({n:p.n,kid:p.kid,p:p.p}));S.set=o.set;S.g=o.g||0;S.lang=o.lang||'cs';S.cats=pickCats(o.cats.length,S.g);hist=[];render()};
+const reset=()=>{const o=S;S=fresh();S.players=o.players.map(p=>({n:p.n,kid:p.kid,p:p.p}));S.set=o.set;S.g=o.g||0;S.adv=o.adv;S.lang=o.lang||'cs';S.cats=pickCats(o.cats.length,S.g);hist=[];render()};
 const hlas=()=>window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang()));
 function voices(){document.body.classList.toggle('speak',!!hlas())}
 if(window.speechSynthesis){voices();speechSynthesis.addEventListener?.('voiceschanged',voices)}
@@ -348,6 +352,7 @@ const PRAVIDLA=['Hráč na tahu si vybere na nástěnce kategorii a hodnotu. Ča
  'Ve finále si každý vsadí a dostane jednu poslední otázku. Prohraná sázka se tu odečítá všem.',
  'Klávesnice: A, B, C vybírá odpověď, mezerník zastaví čas.'];
 const A={
+ uroven(v){S.adv=v=='1';render()},
  lang(v){S.lang=v;render()},
  menu(){const m=$('.menu'),o=$('header').classList.toggle('open');m.setAttribute('aria-expanded',o)},
  add(){const u=S.players.map(p=>p.p);S.players.push({n:'',kid:false,p:[0,1,2,3,4,5].find(i=>!u.includes(i))});render()},
